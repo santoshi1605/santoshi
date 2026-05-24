@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Order History – दादा कुंदा चहा{% endblock %}
+
+{% block extra_css %}
+<style>
+.hist-hero{background:linear-gradient(135deg,#1A0A03,#2C1006);padding:2.5rem 0;border-bottom:3px solid var(--orange);}
+.hist-hero h1{font-family:'Baloo 2',sans-serif;font-size:2.2rem;font-weight:800;color:var(--cream);}
+.hist-hero h1 span{color:var(--yellow);}
+.order-card{background:#fff;border-radius:14px;padding:1.3rem;box-shadow:var(--shadow);margin-bottom:1rem;border-left:4px solid var(--orange);transition:box-shadow 0.25s;}
+.order-card:hover{box-shadow:var(--shadow-lg);}
+.sbadge{display:inline-block;padding:3px 12px;border-radius:20px;font-size:0.7rem;font-weight:700;}
+.sb-placed        {background:#fff3cd;color:#856404;}
+.sb-confirmed     {background:#cce5ff;color:#004085;}
+.sb-preparing     {background:#fff0d4;color:#7a4500;}
+.sb-out_for_delivery{background:#d1ecf1;color:#0c5460;}
+.sb-delivered     {background:#d4edda;color:#155724;}
+.sb-cancelled     {background:#f8d7da;color:#721c24;}
+.pb-paid          {background:#d4edda;color:#155724;}
+.pb-pending       {background:#fff3cd;color:#856404;}
+.pb-cod           {background:#e2e3e5;color:#383d41;}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hist-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb" style="background:none;padding:0;margin-bottom:0.8rem;">
+      <li class="breadcrumb-item"><a href="{{ url_for('index') }}" style="color:var(--yellow);text-decoration:none;font-size:0.82rem;">Home</a></li>
+      <li class="breadcrumb-item active" style="color:rgba(253,246,236,0.45);font-size:0.82rem;">Order History</li>
+    </ol></nav>
+    <h1>📋 Order <span>History</span></h1>
+    <p style="color:rgba(253,246,236,0.6);font-size:0.92rem;margin-top:0.4rem;">
+      All your past orders in one place.
+    </p>
+  </div>
+</section>
+
+<section style="padding:3rem 0 5rem;background:var(--cream);">
+  <div class="container">
+
+    {% if orders %}
+      {% for order in orders %}
+      <div class="order-card reveal">
+
+        <!-- Header row -->
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+          <div>
+            <div style="font-family:'Baloo 2',sans-serif;font-weight:800;color:var(--brown);font-size:1rem;">
+              Order #{{ order['id'] }}
+            </div>
+            <div style="font-size:0.78rem;color:var(--muted);">
+              {{ order['order_date'] }}
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:800;font-size:1.1rem;color:var(--brown);">
+              ₹{{ order['total_price']|int }}
+            </div>
+            <span class="sbadge sb-{{ order['order_status'] }}">
+              {{ order['order_status'].replace('_',' ').title() }}
+            </span>
+            <span class="sbadge pb-{{ order['payment_status'] }}" style="margin-left:4px;">
+              {{ order['payment_method'].upper() }} · {{ order['payment_status'].title() }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Items ordered -->
+        {% if order['items'] %}
+        <div style="background:var(--cream);border-radius:10px;padding:0.8rem;margin-top:0.5rem;">
+          <div style="font-size:0.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;">
+            Items Ordered
+          </div>
+          <div class="row g-2">
+            {% for oi in order['items'] %}
+            <div class="col-6 col-md-4">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <img src="{{ url_for('static', filename='images/' + (oi['image'] or 'tea1.jpg')) }}"
+                     style="width:38px;height:38px;border-radius:8px;object-fit:cover;flex-shrink:0;"
+                     onerror="this.src='https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?w=100&q=80'">
+                <div>
+                  <div style="font-size:0.8rem;font-weight:600;color:var(--brown);">
+                    {{ oi['name'] }}
+                  </div>
+                  <div style="font-size:0.72rem;color:var(--muted);">
+                    ₹{{ oi['price']|int }} × {{ oi['qty'] }}
+                    = ₹{{ (oi['price'] * oi['qty'])|int }}
+                  </div>
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        <div style="margin-top:0.8rem;display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="{{ url_for('order') }}" class="btn-outline-dkc"
+             style="font-size:0.78rem;padding:0.35rem 0.9rem;">
+            🔄 Order Again
+          </a>
+        </div>
+
+      </div>
+      {% endfor %}
+
+    {% else %}
+    <div style="text-align:center;padding:5rem 0;" class="reveal">
+      <div style="font-size:4rem;margin-bottom:1rem;">📋</div>
+      <h4 style="font-family:'Baloo 2',sans-serif;color:var(--brown);margin-bottom:0.5rem;">
+        No orders yet!
+      </h4>
+      <p style="color:var(--muted);margin-bottom:1.5rem;">
+        Place your first chai order today 🍵
+      </p>
+      <a href="{{ url_for('order') }}" class="btn-primary-dkc">Order Now →</a>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+{% endblock %}

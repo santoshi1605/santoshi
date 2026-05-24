@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Admin – दादा कुंदा चहा</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+  :root{--brown:#3B1F0E;--orange:#E8730A;--yellow:#F5C518;--cream:#FDF6EC;--green:#1E7C45;--red:#C0392B;}
+  *{box-sizing:border-box;}
+  body{font-family:'Poppins',sans-serif;background:#f5f5f5;margin:0;}
+
+  /* Sidebar */
+  .admin-sidebar{width:230px;background:linear-gradient(180deg,#1A0A03,#3B1F0E);position:fixed;top:0;left:0;height:100vh;z-index:100;display:flex;flex-direction:column;padding:1.5rem 0;box-shadow:4px 0 20px rgba(0,0,0,0.3);}
+  .sidebar-logo{text-align:center;padding:0 1rem 1.5rem;border-bottom:1px solid rgba(245,197,24,0.15);}
+  .sidebar-logo img{width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid var(--yellow);}
+  .sidebar-logo-name{font-family:'Baloo 2',sans-serif;font-size:1rem;font-weight:800;color:var(--yellow);margin-top:0.5rem;}
+  .sidebar-logo-sub{font-size:0.65rem;color:var(--orange);letter-spacing:1px;}
+  .sidebar-nav{flex:1;padding:1rem 0;}
+  .sidebar-link{display:flex;align-items:center;gap:10px;padding:0.7rem 1.2rem;color:rgba(253,246,236,0.65);text-decoration:none;font-size:0.85rem;font-weight:500;transition:all 0.2s;border-left:3px solid transparent;}
+  .sidebar-link:hover,.sidebar-link.active{color:var(--yellow);background:rgba(245,197,24,0.08);border-left-color:var(--yellow);}
+  .sidebar-link i{font-size:1rem;width:18px;}
+
+  /* Main */
+  .admin-main{margin-left:230px;padding:2rem;min-height:100vh;}
+
+  /* Top bar */
+  .admin-topbar{background:#fff;border-radius:14px;padding:1rem 1.5rem;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,0.06);margin-bottom:1.5rem;}
+  .topbar-title{font-family:'Baloo 2',sans-serif;font-size:1.3rem;font-weight:800;color:var(--brown);}
+  .topbar-user{font-size:0.82rem;color:#666;}
+
+  /* Stat cards */
+  .stat-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1.5rem;}
+  .stat-card{background:#fff;border-radius:14px;padding:1.3rem;box-shadow:0 2px 12px rgba(0,0,0,0.06);border-left:4px solid var(--orange);transition:transform 0.2s;}
+  .stat-card:hover{transform:translateY(-3px);}
+  .stat-card-num{font-family:'Baloo 2',sans-serif;font-size:2rem;font-weight:800;color:var(--brown);}
+  .stat-card-label{font-size:0.78rem;color:#888;text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
+  .stat-card-icon{font-size:2rem;float:right;opacity:0.15;}
+
+  /* Tables */
+  .admin-card{background:#fff;border-radius:14px;padding:1.5rem;box-shadow:0 2px 12px rgba(0,0,0,0.06);margin-bottom:1.5rem;}
+  .admin-card-title{font-family:'Baloo 2',sans-serif;font-size:1.1rem;font-weight:800;color:var(--brown);margin-bottom:1.2rem;display:flex;justify-content:space-between;align-items:center;}
+  .table{font-size:0.84rem;}
+  .table th{background:rgba(59,31,14,0.05);color:var(--brown);font-weight:700;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.5px;border:none;}
+  .table td{vertical-align:middle;border-color:#f0f0f0;}
+  .table tbody tr:hover{background:rgba(232,115,10,0.04);}
+
+  /* Badges */
+  .badge-placed       {background:#fff3cd;color:#856404;padding:3px 10px;border-radius:20px;font-size:0.7rem;font-weight:700;}
+  .badge-confirmed    {background:#cce5ff;color:#004085;padding:3px 10px;border-radius:20px;font-size:0.7rem;font-weight:700;}
+  .badge-preparing    {background:#fff3cd;color:#856404;padding:3px 10px;border-radius:20px;font-size:0.7rem;font-weight:700;}
+  .badge-delivered    {background:#d4edda;color:#155724;padding:3px 10px;border-radius:20px;font-size:0.7rem;font-weight:700;}
+  .badge-cancelled    {background:#f8d7da;color:#721c24;padding:3px 10px;border-radius:20px;font-size:0.7rem;font-weight:700;}
+  .badge-out_for_delivery{background:#d4edda;color:#155724;padding:3px 10px;border-radius:20px;font-size:0.7rem;font-weight:700;}
+
+  .btn-sm-admin{padding:3px 10px;border-radius:8px;font-size:0.75rem;font-weight:600;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:0.2s;}
+  .btn-edit  {background:#cce5ff;color:#004085;}
+  .btn-edit:hover{background:#004085;color:#fff;}
+  .btn-delete{background:#f8d7da;color:#721c24;}
+  .btn-delete:hover{background:#721c24;color:#fff;}
+  .btn-toggle{background:#e2e3e5;color:#383d41;}
+  .btn-toggle:hover{background:#383d41;color:#fff;}
+  .btn-add-item{background:linear-gradient(135deg,var(--orange),#F5A623);color:#fff;border:none;border-radius:10px;padding:0.5rem 1.2rem;font-size:0.85rem;font-weight:700;cursor:pointer;text-decoration:none;font-family:'Poppins',sans-serif;}
+  .btn-add-item:hover{opacity:0.9;color:#fff;}
+
+  .item-img-sm{width:40px;height:40px;border-radius:8px;object-fit:cover;}
+
+  /* Status update select */
+  .status-select{font-size:0.78rem;border:1px solid #ddd;border-radius:8px;padding:3px 8px;font-family:'Poppins',sans-serif;cursor:pointer;}
+
+  /* Mobile */
+  @media(max-width:768px){
+    .admin-sidebar{width:100%;height:auto;position:relative;flex-direction:row;flex-wrap:wrap;padding:0.5rem;}
+    .sidebar-nav{display:flex;flex-wrap:wrap;padding:0;}
+    .sidebar-link{padding:0.4rem 0.7rem;font-size:0.78rem;}
+    .admin-main{margin-left:0;padding:1rem;}
+    .stat-cards{grid-template-columns:repeat(2,1fr);}
+  }
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="admin-sidebar">
+  <div class="sidebar-logo">
+    <img src="{{ url_for('static',filename='images/logo.jpg') }}" alt="Logo" onerror="this.style.display='none'">
+    <div class="sidebar-logo-name">Admin Panel</div>
+    <div class="sidebar-logo-sub">दादा कुंदा चहा</div>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="{{ url_for('admin_dashboard') }}" class="sidebar-link active"><i class="bi bi-speedometer2"></i> Dashboard</a>
+    <a href="{{ url_for('admin_add_item') }}" class="sidebar-link"><i class="bi bi-plus-circle-fill"></i> Add Item</a>
+    <a href="{{ url_for('admin_orders') }}" class="sidebar-link"><i class="bi bi-bag-fill"></i> All Orders</a>
+    <a href="{{ url_for('index') }}" class="sidebar-link"><i class="bi bi-house-fill"></i> View Website</a>
+    <a href="{{ url_for('logout') }}" class="sidebar-link"><i class="bi bi-box-arrow-right"></i> Logout</a>
+  </nav>
+</div>
+
+<!-- MAIN -->
+<div class="admin-main">
+
+  <!-- Top Bar -->
+  <div class="admin-topbar">
+    <div class="topbar-title">🍵 Admin Dashboard</div>
+    <div class="topbar-user">
+      Logged in as <strong>{{ session.get('user_name','Admin') }}</strong> ·
+      <a href="{{ url_for('index') }}" style="color:var(--orange);text-decoration:none;">View Site →</a>
+    </div>
+  </div>
+
+  <!-- Flash messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for cat, msg in messages %}
+        <div style="background:{% if cat=='success' %}#d4edda{% else %}#f8d7da{% endif %};color:{% if cat=='success' %}#155724{% else %}#721c24{% endif %};padding:0.75rem 1rem;border-radius:10px;margin-bottom:1rem;font-size:0.85rem;">
+          {{ msg }}
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <!-- Stat Cards -->
+  <div class="stat-cards">
+    <div class="stat-card">
+      <div class="stat-card-icon">₹</div>
+      <div class="stat-card-num">₹{{ total_revenue|int }}</div>
+      <div class="stat-card-label">Total Revenue</div>
+    </div>
+    <div class="stat-card" style="border-left-color:#3395FF;">
+      <div class="stat-card-icon">🛒</div>
+      <div class="stat-card-num">{{ total_orders }}</div>
+      <div class="stat-card-label">Total Orders</div>
+    </div>
+    <div class="stat-card" style="border-left-color:var(--green);">
+      <div class="stat-card-icon">👥</div>
+      <div class="stat-card-num">{{ total_users }}</div>
+      <div class="stat-card-label">Registered Users</div>
+    </div>
+    <div class="stat-card" style="border-left-color:var(--yellow);">
+      <div class="stat-card-icon">🍵</div>
+      <div class="stat-card-num">{{ items|length }}</div>
+      <div class="stat-card-label">Menu Items</div>
+    </div>
+  </div>
+
+  <!-- Menu Items -->
+  <div class="admin-card">
+    <div class="admin-card-title">
+      🍵 Menu Items
+      <a href="{{ url_for('admin_add_item') }}" class="btn-add-item">+ Add New Item</a>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Discount</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+          <tr>
+            <td>
+              <img class="item-img-sm"
+                   src="{{ url_for('static',filename='images/'+(item.image or 'tea1.jpg')) }}"
+                   alt="{{ item.name }}"
+                   onerror="this.src='https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?w=100&q=80'">
+            </td>
+            <td style="font-weight:600;color:var(--brown);">{{ item.name }}</td>
+            <td style="font-weight:700;">₹{{ item.price }}</td>
+            <td>{% if item.discount %}<span style="color:var(--red);font-weight:700;">{{ item.discount }}%</span>{% else %}—{% endif %}</td>
+            <td><span style="background:#f0f0f0;padding:2px 8px;border-radius:20px;font-size:0.72rem;">{{ item.category }}</span></td>
+            <td>
+              {% if item.available %}
+                <span style="background:#d4edda;color:#155724;padding:3px 10px;border-radius:20px;font-size:0.7rem;font-weight:700;">Available</span>
+              {% else %}
+                <span style="background:#f8d7da;color:#721c24;padding:3px 10px;border-radius:20px;font-size:0.7rem;font-weight:700;">Hidden</span>
+              {% endif %}
+            </td>
+            <td style="white-space:nowrap;">
+              <a href="{{ url_for('admin_edit_item', item_id=item.id) }}" class="btn-sm-admin btn-edit">✏️ Edit</a>
+              <a href="{{ url_for('admin_toggle_item', item_id=item.id) }}" class="btn-sm-admin btn-toggle ms-1">
+                {% if item.available %}Hide{% else %}Show{% endif %}
+              </a>
+              <a href="{{ url_for('admin_delete_item', item_id=item.id) }}"
+                 class="btn-sm-admin btn-delete ms-1"
+                 onclick="return confirm('Delete {{ item.name }}? This cannot be undone.')">🗑️</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Recent Orders -->
+  <div class="admin-card">
+    <div class="admin-card-title">
+      🛒 Recent Orders
+      <a href="{{ url_for('admin_orders') }}" style="font-size:0.82rem;color:var(--orange);text-decoration:none;font-weight:600;">View All →</a>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th>Order #</th>
+            <th>Customer</th>
+            <th>Amount</th>
+            <th>Payment</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Update</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in orders[:15] %}
+          <tr>
+            <td style="font-weight:700;color:var(--brown);">#{{ order.id }}</td>
+            <td>
+              <div style="font-weight:600;font-size:0.82rem;">{{ order.uname }}</div>
+              <div style="font-size:0.72rem;color:#888;">{{ order.email }}</div>
+            </td>
+            <td style="font-weight:700;">₹{{ order.total_price|int }}</td>
+            <td style="font-size:0.78rem;">
+              {{ order.payment_method|upper }}<br>
+              <span style="color:{% if order.payment_status=='paid' %}var(--green){% else %}#856404{% endif %};font-weight:700;">
+                {{ order.payment_status|title }}
+              </span>
+            </td>
+            <td>
+              <span class="badge-{{ order.order_status }}">
+                {{ order.order_status|replace('_',' ')|title }}
+              </span>
+            </td>
+            <td style="font-size:0.76rem;color:#888;">{{ order.order_date }}</td>
+            <td>
+              <select class="status-select" onchange="updateOrderStatus({{ order.id }}, this.value)">
+                {% for s in ['placed','confirmed','preparing','out_for_delivery','delivered','cancelled'] %}
+                <option value="{{ s }}" {% if order.order_status==s %}selected{% endif %}>
+                  {{ s|replace('_',' ')|title }}
+                </option>
+                {% endfor %}
+              </select>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div><!-- /admin-main -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function updateOrderStatus(orderId, status) {
+  window.location.href = '/admin/update_order_status/' + orderId + '/' + status;
+}
+</script>
+</body>
+</html>

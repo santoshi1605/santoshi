@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Categories – Dada Kunda Chaha{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+      <li class="breadcrumb-item active">Categories</li>
+    </ol></nav>
+    <h1>Our Chai <span>Categories</span></h1>
+    <p>Hand-crafted recipes for every mood, every moment.</p>
+  </div>
+</section>
+
+<section style="padding:3rem 0 5rem;">
+  <div class="container">
+    <span class="sec-label">Menu</span>
+    <h2 class="sec-title">Choose Your <span>Flavour</span></h2>
+    <div class="sec-line"></div>
+
+    <!-- Tab Buttons -->
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:2rem;" id="tabNav">
+      <button class="tab-btn active" data-tab="all">🍵 All Items</button>
+      <button class="tab-btn" data-tab="special">⭐ Special</button>
+      <button class="tab-btn" data-tab="masala">🌶️ Masala</button>
+      <button class="tab-btn" data-tab="cutting">✂️ Cutting</button>
+      <button class="tab-btn" data-tab="milk">🥛 Milk Chai</button>
+      <button class="tab-btn" data-tab="herbal">🌿 Herbal</button>
+      <button class="tab-btn" data-tab="cold">🧊 Cold</button>
+    </div>
+
+    <!-- Items List -->
+    <div id="itemList"></div>
+
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.tab-btn {
+  background:var(--white); border:1.5px solid rgba(59,31,14,0.15);
+  border-radius:50px; padding:0.45rem 1.1rem;
+  font-size:0.85rem; font-weight:600; color:var(--muted);
+  cursor:pointer; transition:0.2s; font-family:inherit;
+  box-shadow:var(--shadow);
+}
+.tab-btn:hover { color:var(--brown); }
+.tab-btn.active { background:var(--brown); color:var(--yellow); border-color:var(--brown); }
+.item-row {
+  background:var(--white); border-radius:var(--radius);
+  padding:1rem; display:flex; align-items:center; gap:14px;
+  box-shadow:var(--shadow); margin-bottom:0.8rem;
+  transition:0.2s;
+}
+.item-row:hover { box-shadow:0 8px 28px rgba(59,31,14,0.18); transform:translateX(3px); }
+.item-row img { width:75px; height:75px; border-radius:10px; object-fit:cover; flex-shrink:0; }
+.item-row-body { flex:1; }
+.item-row-name { font-weight:700; font-size:0.92rem; color:var(--brown); }
+.item-row-desc { font-size:0.76rem; color:var(--muted); margin:0.2rem 0; }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const menuData = [
+  { name:'Dada Special Masala Chai', desc:'Secret 7-spice blend, simmered 30 mins. Our bestseller.', price:20, orig:25, disc:'20%', cat:'masala special', img:'tea1.jpg' },
+  { name:'Cutting Chai',             desc:'Mumbai-style half-glass strong chai.',                    price:10, orig:0,  disc:'',    cat:'cutting',        img:'tea3.jpg' },
+  { name:'Adrak Wali Chai',          desc:'Fresh ginger infused milk tea.',                          price:18, orig:20, disc:'10%', cat:'special',        img:'tea6.jpg' },
+  { name:'Elaichi Milk Chai',        desc:'Creamy full-milk with fragrant cardamom.',                price:22, orig:0,  disc:'',    cat:'milk',           img:'etea.jpg' },
+  { name:'Tulsi Green Tea',          desc:'Immunity-boosting holy basil green tea.',                 price:25, orig:0,  disc:'',    cat:'herbal',         img:'blacktea.jpg' },
+  { name:'Cold Lemon Chai',          desc:'Chilled black tea with lemon and mint.',                  price:30, orig:0,  disc:'NEW', cat:'cold',           img:'itea.jpg' },
+  { name:'Kadak Masala Chai',        desc:'Strong, spiced, extra-boiled. Bold and rich.',            price:22, orig:0,  disc:'',    cat:'masala',         img:'mtea.jpg' },
+  { name:'Kesar Doodh Chai',         desc:'Royal saffron-infused milk tea. Premium.',                price:35, orig:41, disc:'15%', cat:'milk special',   img:'tea4.jpg' },
+  { name:'Ashwagandha Tea',          desc:'Stress-relief adaptogen herbal tea.',                     price:30, orig:0,  disc:'',    cat:'herbal',         img:'tea2.jpg' },
+  { name:'Double Cutting Chai',      desc:'Two-glass portion of cutting chai. Extra strong.',        price:18, orig:0,  disc:'',    cat:'cutting',        img:'tea6.jpg' },
+];
+
+function renderItems(filter) {
+  const list = document.getElementById('itemList');
+  const filtered = filter === 'all' ? menuData : menuData.filter(i => i.cat.includes(filter));
+  if (filtered.length === 0) {
+    list.innerHTML = '<p style="color:var(--muted);text-align:center;padding:2rem;">No items in this category.</p>';
+    return;
+  }
+  list.innerHTML = filtered.map(item => `
+    <div class="item-row">
+      <img src="/static/images/${item.img}" alt="${item.name}"
+           onerror="this.src='https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?w=200&q=80'">
+      <div class="item-row-body">
+        <div class="item-row-name"><span class="veg-dot"></span>${item.name}</div>
+        <div class="item-row-desc">${item.desc}</div>
+        <div style="margin-top:0.3rem;">
+          <strong style="color:var(--brown);">₹${item.price}</strong>
+          ${item.orig ? `<span style="font-size:0.75rem;color:#bbb;text-decoration:line-through;margin-left:4px;">₹${item.orig}</span>` : ''}
+          ${item.disc ? `<span class="discount-tag" style="margin-left:5px;">${item.disc}</span>` : ''}
+        </div>
+      </div>
+      <button class="btn-add" style="width:80px;"
+              onclick="addToCart(this,'${item.name}',${item.price})">+ Add</button>
+    </div>
+  `).join('');
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    renderItems(this.dataset.tab);
+  });
+});
+
+renderItems('all');
+</script>
+{% endblock %}

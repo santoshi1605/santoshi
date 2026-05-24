@@ -1,0 +1,161 @@
+=====================================================
+  DADA KUNDA CHAHA — SETUP GUIDE
+  Read this fully before doing anything.
+=====================================================
+
+STEP 1 — COPY YOUR FILES
+-------------------------------------------------
+Put ALL these files in ONE folder on your computer.
+Recommended location:
+
+    C:\dada_kunda_chaha\
+
+Your folder should look like this:
+
+    C:\dada_kunda_chaha\
+    │
+    ├── app.py
+    ├── templates\
+    │     ├── base.html
+    │     ├── index.html
+    │     ├── categories.html
+    │     ├── branch.html
+    │     ├── investors.html
+    │     ├── order.html
+    │     ├── cart.html
+    │     ├── payment.html
+    │     ├── login.html
+    │     ├── signup.html
+    │     ├── contact.html
+    │     └── order_history.html
+    ├── static\
+    │     ├── css\
+    │     │    └── style.css
+    │     ├── js\
+    │     │    └── script.js
+    │     └── images\
+    │          └── (put your tea images here)
+    └── database\
+          └── (this folder must exist — leave it empty)
+
+
+STEP 2 — ADD YOUR IMAGES
+-------------------------------------------------
+Put your tea photos inside:  static\images\
+
+Name them:
+    tea1.jpg
+    tea2.jpg
+    tea3.jpg
+    tea4.jpg
+    logo.png
+
+If you don't have images yet — DON'T WORRY.
+The website will automatically load sample images
+from the internet as a fallback.
+
+
+STEP 3 — INSTALL PYTHON
+-------------------------------------------------
+1. Go to https://www.python.org/downloads/
+2. Download Python 3.11 or newer
+3. During install — CHECK the box that says:
+   ✅ "Add Python to PATH"
+4. Click Install
+
+
+STEP 4 — INSTALL FLASK
+-------------------------------------------------
+1. Press  Windows Key + R
+2. Type:  cmd    then press Enter
+3. In the black Command Prompt window, type:
+
+       pip install flask
+
+4. Press Enter and wait for it to finish.
+   You will see "Successfully installed flask..."
+
+That's it. Flask is installed.
+
+
+STEP 5 — RUN YOUR WEBSITE
+-------------------------------------------------
+1. Open Command Prompt (Windows Key + R → cmd)
+2. Navigate to your project folder:
+
+       cd C:\dada_kunda_chaha
+
+3. Run the app:
+
+       python app.py
+
+4. You will see this message:
+
+       =============================================
+         Dada Kunda Chaha is running!
+         Open: http://localhost:5000
+       =============================================
+
+5. Open your browser (Chrome/Edge) and go to:
+
+       http://localhost:5000
+
+YOUR WEBSITE IS NOW LIVE ON YOUR COMPUTER!
+
+
+STEP 6 — DATABASE (automatic)
+-------------------------------------------------
+The database is created AUTOMATICALLY when you
+run python app.py for the first time.
+
+You do NOT need to do anything.
+A file will be created at:  database\database.db
+
+
+ALL YOUR PAGES
+-------------------------------------------------
+http://localhost:5000            → Home
+http://localhost:5000/categories → Categories
+http://localhost:5000/branch     → Our Branches
+http://localhost:5000/investors  → Investors
+http://localhost:5000/order      → Order Menu
+http://localhost:5000/cart       → Cart
+http://localhost:5000/payment    → Payment
+http://localhost:5000/login      → Login
+http://localhost:5000/signup     → Sign Up
+http://localhost:5000/contact    → Contact
+http://localhost:5000/order_history → Order History
+
+
+COMMON ERRORS & FIXES
+-------------------------------------------------
+
+ERROR: "python is not recognized"
+FIX:   Reinstall Python and check "Add to PATH"
+
+ERROR: "No module named flask"
+FIX:   Run:  pip install flask
+
+ERROR: "Address already in use" (port 5000)
+FIX:   Run:  python app.py  (close any other running app first)
+       OR change port in app.py last line to:
+       app.run(debug=True, port=5001)
+
+ERROR: Page shows but images are missing
+FIX:   Put your images in static\images\ folder
+
+
+HOW TO STOP THE SERVER
+-------------------------------------------------
+In Command Prompt, press:   Ctrl + C
+
+
+HOW TO RESTART
+-------------------------------------------------
+Just run again:  python app.py
+
+
+=====================================================
+  Good luck with your project!
+  Made with 🍵 for Dada Kunda Chaha
+=====================================================

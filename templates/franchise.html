@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+{% block title %}Franchise – दादा कुंदा चहा{% endblock %}
+
+{% block extra_css %}
+<style>
+.profile-card {
+  background: linear-gradient(135deg, var(--brown) 0%, var(--brown-mid) 100%);
+  border-radius: var(--radius);
+  padding: 2rem;
+  color: var(--cream);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.profile-card::before {
+  content:''; position:absolute; inset:0;
+  background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23F5C518' fill-opacity='0.04'%3E%3Cpath d='M20 20c0-5.5-4.5-10-10-10s-10 4.5-10 10 4.5 10 10 10 10-4.5 10-10z'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events:none;
+}
+.profile-avatar {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--orange), var(--yellow));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem;
+  border: 3px solid rgba(245,197,24,0.5);
+  box-shadow: 0 0 20px rgba(245,197,24,0.3);
+  flex-shrink: 0;
+}
+.stat-pill {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(245,197,24,0.2);
+  border-radius: 50px;
+  padding: 0.4rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--yellow);
+  display: inline-flex; align-items: center; gap: 6px;
+  margin: 3px;
+}
+.franchise-step {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 1.2rem;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 0.8rem;
+  border-left: 4px solid var(--orange);
+  transition: 0.25s;
+}
+.franchise-step:hover { transform: translateX(5px); box-shadow: var(--shadow-lg); }
+.step-num {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--orange), var(--orange-light));
+  color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 1rem;
+  flex-shrink: 0;
+}
+.step-title { font-family:'Baloo 2',sans-serif; font-weight:700; color:var(--brown); margin-bottom:0.2rem; }
+.step-desc  { font-size:0.82rem; color:var(--muted); line-height:1.5; }
+
+.invest-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  text-align: center;
+  border-top: 4px solid var(--orange);
+  transition: 0.25s;
+}
+.invest-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.invest-icon { font-size: 2.2rem; margin-bottom: 0.6rem; }
+.invest-title { font-family:'Baloo 2',sans-serif; font-weight:700; color:var(--brown); margin-bottom:0.3rem; }
+.invest-desc  { font-size:0.8rem; color:var(--muted); line-height:1.5; }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+      <li class="breadcrumb-item active">Franchise</li>
+    </ol></nav>
+    <h1>🤝 <span>Franchise</span> with Us</h1>
+    <p>दादा कुंदा चहाचा भाग व्हा — Be part of Maharashtra's growing chai brand.</p>
+  </div>
+</section>
+
+<section style="padding:3.5rem 0 5rem;">
+  <div class="container">
+
+    <!-- SHUBHAM REDDY PROFILE CARD -->
+    <div class="reveal mb-5">
+      <span class="sec-label">Featured Franchisee · विशेष फ्रेंचायझी</span>
+      <h2 class="sec-title">Meet <span>Shubham Reddy</span></h2>
+      <div class="sec-line"></div>
+
+      <div class="profile-card">
+        <div class="row align-items-center g-3">
+          <div class="col-md-8">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="profile-avatar">👨</div>
+              <div>
+                <div style="font-family:'Baloo 2',sans-serif;font-size:1.6rem;font-weight:800;color:var(--yellow);">
+                  Shubham Reddy
+                </div>
+                <div style="font-size:0.85rem;color:rgba(253,246,236,0.7);">
+                  Marathi Life Vlogger · Franchise Owner · Ahmedpur
+                </div>
+                <div style="font-size:0.78rem;color:var(--orange-light);margin-top:2px;">
+                  "Exploring village life, one vlog at a time 🎥"
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <span class="stat-pill">📸 10K Instagram</span>
+              <span class="stat-pill">▶️ 40K YouTube</span>
+              <span class="stat-pill">🍵 Franchise Owner</span>
+              <span class="stat-pill">📍 Ahmedpur, Maharashtra</span>
+            </div>
+
+            <p style="font-size:0.88rem;color:rgba(253,246,236,0.75);line-height:1.7;margin-bottom:1rem;">
+              Shubham Reddy is a passionate Marathi content creator who loves to travel and explore
+              authentic village life across Maharashtra. With over 40,000 YouTube subscribers and
+              10,000 Instagram followers, he documents the real Maharashtra — its food, culture, and
+              people. He brought दादा कुंदा चहा to Ahmedpur as a franchise partner, combining his
+              love for authentic chai with his entrepreneurial spirit.
+            </p>
+
+            <div class="d-flex gap-2 flex-wrap">
+              <a href="https://instagram.com/shubham_reddy_009" target="_blank"
+                 style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.12);color:var(--yellow);border:1px solid rgba(245,197,24,0.3);border-radius:9px;padding:0.45rem 1rem;font-size:0.84rem;font-weight:600;text-decoration:none;transition:0.2s;"
+                 onmouseover="this.style.background='var(--orange)';this.style.color='white'"
+                 onmouseout="this.style.background='rgba(255,255,255,0.12)';this.style.color='var(--yellow)'">
+                <i class="bi bi-instagram"></i> @shubham_reddy_009
+              </a>
+              <a href="tel:8767525488"
+                 style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.12);color:var(--yellow);border:1px solid rgba(245,197,24,0.3);border-radius:9px;padding:0.45rem 1rem;font-size:0.84rem;font-weight:600;text-decoration:none;transition:0.2s;"
+                 onmouseover="this.style.background='var(--green)';this.style.color='white'"
+                 onmouseout="this.style.background='rgba(255,255,255,0.12)';this.style.color='var(--yellow)'">
+                <i class="bi bi-telephone-fill"></i> 87675 25488
+              </a>
+            </div>
+          </div>
+
+          <div class="col-md-4 text-center">
+            <div style="background:rgba(255,255,255,0.06);border-radius:var(--radius);padding:1.5rem;border:1px solid rgba(245,197,24,0.15);">
+              <div style="font-size:2rem;margin-bottom:0.5rem;">🎥</div>
+              <div style="color:var(--yellow);font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.1rem;">Content Creator</div>
+              <div style="color:rgba(253,246,236,0.6);font-size:0.78rem;margin:0.4rem 0 0.8rem;line-height:1.5;">
+                Marathi Vlogger exploring village life, food & culture of Maharashtra
+              </div>
+              <div style="display:flex;justify-content:center;gap:10px;">
+                <div style="text-align:center;">
+                  <div style="font-family:'Baloo 2',sans-serif;font-size:1.3rem;font-weight:800;color:var(--yellow);">10K+</div>
+                  <div style="font-size:0.68rem;color:rgba(253,246,236,0.5);">Instagram</div>
+                </div>
+                <div style="width:1px;background:rgba(255,255,255,0.1);"></div>
+                <div style="text-align:center;">
+                  <div style="font-family:'Baloo 2',sans-serif;font-size:1.3rem;font-weight:800;color:var(--yellow);">40K+</div>
+                  <div style="font-size:0.68rem;color:rgba(253,246,236,0.5);">YouTube</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Copyright notice -->
+            <div style="margin-top:1rem;padding:0.8rem;background:rgba(245,197,24,0.1);border-radius:10px;border:1px solid rgba(245,197,24,0.2);">
+              <div style="font-size:0.72rem;color:rgba(253,246,236,0.6);line-height:1.5;">
+                © All content, videos, and media created by Shubham Reddy for
+                दादा कुंदा चहा Ahmedpur franchise are rights reserved by
+                <strong style="color:var(--yellow);">Shubham Reddy</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FRANCHISE BENEFITS -->
+    <div class="row g-4 mb-5">
+      <div class="col-md-6 reveal-left">
+        <span class="sec-label">फायदे · Benefits</span>
+        <h2 class="sec-title">का घ्यावी <span>Franchise?</span></h2>
+        <div class="sec-line"></div>
+
+        <div class="franchise-step">
+          <div class="step-num">1</div>
+          <div><div class="step-title">🍵 Proven Brand</div><div class="step-desc">दादा कुंदा चहा — trusted name since 2017 in Maharashtra. Loyal customers, strong word-of-mouth.</div></div>
+        </div>
+        <div class="franchise-step">
+          <div class="step-num">2</div>
+          <div><div class="step-title">📈 Growing Market</div><div class="step-desc">India chai market growing rapidly. Affordable product, high repeat customers every single day.</div></div>
+        </div>
+        <div class="franchise-step">
+          <div class="step-num">3</div>
+          <div><div class="step-title">💰 Low Investment</div><div class="step-desc">Start your own chai shop with low setup cost. Quick ROI. Shubham Reddy's Ahmedpur branch is proof!</div></div>
+        </div>
+        <div class="franchise-step">
+          <div class="step-num">4</div>
+          <div><div class="step-title">🤝 Full Support</div><div class="step-desc">Recipe training, branding materials, marketing support — we're with you every step of the way.</div></div>
+        </div>
+      </div>
+
+      <!-- FRANCHISE FORM -->
+      <div class="col-md-6 reveal-right">
+        <div class="dkc-card" style="padding:1.8rem;border-top:4px solid var(--orange);">
+          <h4 style="font-family:'Baloo 2',sans-serif;font-weight:800;color:var(--brown);margin-bottom:0.3rem;">
+            🤝 Franchise साठी अर्ज करा
+          </h4>
+          <p style="font-size:0.84rem;color:var(--muted);margin-bottom:1.2rem;">
+            Fill this form and our team will contact you within 48 hours.
+          </p>
+          <form method="POST" action="{{ url_for('franchise') }}">
+            <div class="mb-3">
+              <label class="form-label">Full Name · पूर्ण नाव</label>
+              <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Phone Number · फोन नंबर</label>
+              <input type="tel" name="phone" class="form-control" placeholder="+91 XXXXX XXXXX" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">City / Location · शहर</label>
+              <input type="text" name="city" class="form-control" placeholder="Ahmedpur / Latur / Osmanabad..." required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Investment Budget</label>
+              <select name="amount" class="form-select">
+                <option>₹1L – ₹3L</option>
+                <option>₹3L – ₹5L</option>
+                <option>₹5L – ₹10L</option>
+                <option>₹10L+</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Message (optional)</label>
+              <textarea name="message" class="form-control" rows="2" style="resize:none;" placeholder="Any questions..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary-dkc" style="width:100%;text-align:center;">
+              Submit Franchise Request →
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS ROW -->
+    <div class="row g-3 reveal">
+      {% for num,label in [('₹10L+','Annual Revenue'),('500+','Daily Cups'),('2','Active Branches'),('2017','Founded')] %}
+      <div class="col-6 col-md-3">
+        <div class="invest-card">
+          <div style="font-family:'Baloo 2',sans-serif;font-size:1.8rem;font-weight:800;color:var(--brown);">{{ num }}</div>
+          <div style="font-size:0.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">{{ label }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+{% endblock %}

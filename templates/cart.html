@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block title %}Cart – दादा कुंदा चहा{% endblock %}
+
+{% block extra_css %}
+<style>
+.cart-hero { background:linear-gradient(135deg,#1A0A03,#2C1006); padding:2.5rem 0; border-bottom:3px solid var(--orange); }
+.cart-hero h1 { font-family:'Baloo 2',sans-serif; font-size:2.2rem; font-weight:800; color:var(--cream); }
+.cart-hero h1 span { color:var(--yellow); }
+.cart-item-row {
+  background:#fff; border-radius:14px; padding:1rem;
+  display:flex; align-items:center; gap:14px;
+  box-shadow:var(--shadow); margin-bottom:0.8rem;
+  transition:all 0.25s; border-left:4px solid transparent;
+}
+.cart-item-row:hover { box-shadow:var(--shadow-lg); border-left-color:var(--orange); }
+.cart-item-img { width:75px; height:75px; border-radius:10px; object-fit:cover; flex-shrink:0; background:var(--cream-dark); }
+.cart-item-name { font-family:'Baloo 2',sans-serif; font-weight:700; color:var(--brown); font-size:0.95rem; }
+.cart-item-price { font-size:0.82rem; color:var(--muted); margin-top:2px; }
+.qty-btn {
+  width:30px; height:30px; border-radius:8px; border:none;
+  font-weight:800; font-size:1rem; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  transition:all 0.2s; text-decoration:none;
+  flex-shrink:0;
+}
+.qty-minus { background:var(--cream-dark); color:var(--brown); }
+.qty-minus:hover { background:var(--red); color:#fff; }
+.qty-plus  { background:var(--yellow); color:var(--brown); }
+.qty-plus:hover  { background:var(--orange); color:#fff; }
+.qty-num { font-weight:800; font-size:1rem; color:var(--brown); min-width:24px; text-align:center; }
+.cart-item-total { font-weight:800; font-size:1.05rem; color:var(--brown); min-width:55px; text-align:right; }
+.remove-btn { color:var(--red); text-decoration:none; font-size:1.1rem; transition:transform 0.2s; }
+.remove-btn:hover { transform:scale(1.2); }
+
+.summary-card { background:#fff; border-radius:16px; padding:1.5rem; box-shadow:var(--shadow-lg); border-top:4px solid var(--orange); position:sticky; top:90px; }
+.summary-row { display:flex; justify-content:space-between; margin-bottom:0.7rem; font-size:0.9rem; }
+.summary-label { color:var(--muted); }
+.summary-total { font-size:1.2rem; font-weight:800; color:var(--brown); }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="cart-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb" style="background:none;padding:0;margin-bottom:0.8rem;">
+      <li class="breadcrumb-item"><a href="{{ url_for('index') }}" style="color:var(--yellow);text-decoration:none;font-size:0.82rem;">Home</a></li>
+      <li class="breadcrumb-item active" style="color:rgba(253,246,236,0.45);font-size:0.82rem;">Cart</li>
+    </ol></nav>
+    <h1>🛍️ Your <span>Cart</span></h1>
+    <p style="color:rgba(253,246,236,0.6);font-size:0.92rem;margin-top:0.4rem;">
+      {% if cart_items %}{{ cart_items|length }} item(s) in your cart{% else %}Your cart is empty{% endif %}
+    </p>
+  </div>
+</section>
+
+<section style="padding:3rem 0 5rem;background:var(--cream);">
+  <div class="container">
+    {% if cart_items %}
+    <div class="row g-4">
+
+      <!-- Cart Items -->
+      <div class="col-lg-8">
+        {% for item in cart_items %}
+        <div class="cart-item-row reveal">
+          <img class="cart-item-img"
+               src="{{ url_for('static', filename='images/' + (item.image or 'tea1.jpg')) }}"
+               alt="{{ item.name }}"
+               onerror="this.src='https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?w=200&q=80'">
+          <div style="flex:1;">
+            <div class="cart-item-name">{{ item.name }}</div>
+            <div class="cart-item-price">₹{{ item.price }} each</div>
+          </div>
+          <!-- Qty controls -->
+          <div style="display:flex;align-items:center;gap:8px;">
+            <a href="{{ url_for('update_cart', item_id=item.id, action='minus') }}"
+               class="qty-btn qty-minus">−</a>
+            <span class="qty-num">{{ item.qty }}</span>
+            <a href="{{ url_for('update_cart', item_id=item.id, action='plus') }}"
+               class="qty-btn qty-plus">+</a>
+          </div>
+          <div class="cart-item-total">₹{{ (item.price * item.qty)|int }}</div>
+          <a href="{{ url_for('remove_from_cart', item_id=item.id) }}"
+             class="remove-btn" title="Remove">
+            <i class="bi bi-trash3-fill"></i>
+          </a>
+        </div>
+        {% endfor %}
+
+        <div class="mt-3">
+          <a href="{{ url_for('order') }}" class="btn-outline-dkc">
+            ← Continue Shopping
+          </a>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div class="col-lg-4">
+        <div class="summary-card reveal-right">
+          <h5 style="font-family:'Baloo 2',sans-serif;font-weight:800;color:var(--brown);margin-bottom:1.2rem;">
+            Order Summary
+          </h5>
+          <div class="summary-row">
+            <span class="summary-label">Subtotal ({{ cart_items|length }} items)</span>
+            <span style="font-weight:600;">₹{{ total|int }}</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Delivery Charge</span>
+            <span style="color:var(--green);font-weight:700;">FREE</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Discount</span>
+            <span style="color:var(--red);font-weight:600;">− ₹0</span>
+          </div>
+          <hr style="border-color:var(--cream-dark);margin:0.8rem 0;">
+          <div class="summary-row">
+            <span style="font-weight:800;font-size:1rem;">Total</span>
+            <span class="summary-total">₹{{ total|int }}</span>
+          </div>
+
+          <a href="{{ url_for('payment') }}" class="btn-primary-dkc"
+             style="width:100%;text-align:center;display:block;margin-top:1rem;">
+            Proceed to Payment →
+          </a>
+
+          <!-- Razorpay badge -->
+          <div style="text-align:center;margin-top:0.8rem;font-size:0.72rem;color:var(--muted);">
+            🔒 Secured by Razorpay · UPI · Card · COD
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    {% else %}
+    <!-- Empty cart -->
+    <div style="text-align:center;padding:5rem 0;" class="reveal">
+      <div style="font-size:4rem;margin-bottom:1rem;">🛒</div>
+      <h4 style="font-family:'Baloo 2',sans-serif;color:var(--brown);margin-bottom:0.5rem;">
+        Your cart is empty!
+      </h4>
+      <p style="color:var(--muted);margin-bottom:1.5rem;">
+        Add some chai to get started 🍵
+      </p>
+      <a href="{{ url_for('order') }}" class="btn-primary-dkc">
+        Browse Menu →
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>{% if item %}Edit{% else %}Add{% endif %} Item – Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+  :root{--brown:#3B1F0E;--orange:#E8730A;--yellow:#F5C518;}
+  body{font-family:'Poppins',sans-serif;background:#f5f5f5;margin:0;padding:2rem;}
+  .form-card{background:#fff;border-radius:16px;padding:2rem;max-width:600px;margin:0 auto;box-shadow:0 4px 20px rgba(0,0,0,0.08);border-top:4px solid var(--orange);}
+  .form-card h2{font-family:'Baloo 2',sans-serif;font-weight:800;color:var(--brown);margin-bottom:0.3rem;}
+  .form-label{font-size:0.82rem;font-weight:600;color:var(--brown);margin-bottom:0.3rem;}
+  .form-control,.form-select{border:1.5px solid #e0e0e0;border-radius:9px;padding:0.55rem 0.9rem;font-size:0.9rem;font-family:'Poppins',sans-serif;width:100%;transition:border-color 0.2s;}
+  .form-control:focus,.form-select:focus{border-color:var(--orange);outline:none;box-shadow:0 0 0 3px rgba(232,115,10,0.12);}
+  .btn-save{background:linear-gradient(135deg,var(--brown),#5C2E10);color:var(--yellow);border:none;border-radius:10px;padding:0.65rem 2rem;font-weight:700;font-size:0.9rem;cursor:pointer;font-family:'Poppins',sans-serif;transition:0.2s;}
+  .btn-save:hover{opacity:0.9;}
+  .btn-back{background:#f0f0f0;color:#333;border:none;border-radius:10px;padding:0.62rem 1.5rem;font-weight:600;font-size:0.88rem;cursor:pointer;font-family:'Poppins',sans-serif;text-decoration:none;display:inline-block;transition:0.2s;}
+  .btn-back:hover{background:#e0e0e0;color:#333;}
+  .preview-img{width:80px;height:80px;border-radius:10px;object-fit:cover;border:2px solid #e0e0e0;margin-top:0.5rem;}
+  </style>
+</head>
+<body>
+
+<div class="form-card">
+  <a href="{{ url_for('admin_dashboard') }}" class="btn-back mb-3">← Back to Dashboard</a>
+
+  <h2>{% if item %}✏️ Edit Item{% else %}➕ Add New Item{% endif %}</h2>
+  <p style="font-size:0.84rem;color:#888;margin-bottom:1.5rem;">
+    {% if item %}Update the menu item details below.{% else %}Fill in the details to add a new chai to the menu.{% endif %}
+  </p>
+
+  <!-- Flash messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}{% for cat,msg in messages %}
+      <div style="background:{% if cat=='success' %}#d4edda{% else %}#f8d7da{% endif %};color:{% if cat=='success' %}#155724{% else %}#721c24{% endif %};padding:0.75rem;border-radius:8px;margin-bottom:1rem;font-size:0.85rem;">{{ msg }}</div>
+    {% endfor %}{% endif %}
+  {% endwith %}
+
+  <form method="POST"
+        action="{{ url_for('admin_edit_item', item_id=item.id) if item else url_for('admin_add_item') }}">
+
+    <div class="mb-3">
+      <label class="form-label">Item Name * · चहाचे नाव</label>
+      <input type="text" name="name" class="form-control"
+             placeholder="e.g. Masala Chai, Cutting Chai"
+             value="{{ item.name if item else '' }}" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Description · वर्णन</label>
+      <textarea name="description" class="form-control" rows="2"
+                placeholder="Brief description of this chai..."
+                style="resize:none;">{{ item.description if item else '' }}</textarea>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-6">
+        <label class="form-label">Price (₹) *</label>
+        <input type="number" name="price" class="form-control"
+               placeholder="20" min="1" step="0.5"
+               value="{{ item.price if item else '' }}" required>
+      </div>
+      <div class="col-6">
+        <label class="form-label">Discount (%)</label>
+        <input type="number" name="discount" class="form-control"
+               placeholder="0" min="0" max="100"
+               value="{{ item.discount if item else 0 }}">
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Category · श्रेणी</label>
+      <select name="category" class="form-select">
+        {% for c in ['all','masala','cutting','milk','herbal','cold','special'] %}
+        <option value="{{ c }}" {% if item and item.category==c %}selected{% endif %}>
+          {{ c|title }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Image Filename</label>
+      <input type="text" name="image" class="form-control"
+             placeholder="tea1.jpg (put image in static/images/)"
+             value="{{ item.image if item else 'tea1.jpg' }}"
+             id="imgInput">
+      <div style="font-size:0.74rem;color:#888;margin-top:4px;">
+        📁 Put your image file in <code>static/images/</code> folder, then type filename here.
+      </div>
+      <!-- Preview -->
+      <img id="imgPreview"
+           src="{{ url_for('static', filename='images/'+(item.image if item else 'tea1.jpg')) }}"
+           class="preview-img"
+           onerror="this.style.display='none'">
+    </div>
+
+    {% if item %}
+    <div class="mb-3">
+      <label class="form-label">Availability</label><br>
+      <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:0.88rem;">
+        <input type="checkbox" name="available" value="1"
+               {% if item.available %}checked{% endif %}
+               style="width:16px;height:16px;accent-color:var(--orange);">
+        Show this item on menu
+      </label>
+    </div>
+    {% endif %}
+
+    <div class="d-flex gap-2 mt-4">
+      <button type="submit" class="btn-save">
+        {% if item %}💾 Save Changes{% else %}➕ Add to Menu{% endif %}
+      </button>
+      <a href="{{ url_for('admin_dashboard') }}" class="btn-back">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<script>
+// Live image preview
+document.getElementById('imgInput').addEventListener('input', function() {
+  var preview = document.getElementById('imgPreview');
+  preview.src = '/static/images/' + this.value;
+  preview.style.display = 'block';
+  preview.onerror = function(){ this.style.display='none'; };
+});
+</script>
+</body>
+</html>

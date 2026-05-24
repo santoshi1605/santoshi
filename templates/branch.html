@@ -1,0 +1,326 @@
+{% extends "base.html" %}
+{% block title %}Our Branches – दादा कुंदा चहा{% endblock %}
+
+{% block extra_css %}
+<style>
+.branch-btn { background:#fff; border:1.5px solid rgba(59,31,14,0.15); border-radius:50px; padding:0.5rem 1.3rem; font-size:0.88rem; font-weight:600; color:var(--muted); cursor:pointer; transition:all 0.25s; font-family:'Poppins',sans-serif; box-shadow:var(--shadow); }
+.branch-btn:hover { color:var(--brown); transform:translateY(-2px); border-color:var(--orange); }
+.branch-btn.active { background:linear-gradient(135deg,var(--brown),var(--brown-mid)); color:var(--yellow); border-color:var(--brown); box-shadow:0 4px 16px rgba(59,31,14,0.3); }
+.branch-panel { display:none; }
+.branch-panel.active { display:block; animation:panelIn 0.4s ease both; }
+@keyframes panelIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── AUTO IMAGE SLIDER ── */
+.branch-slider {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+  height: 300px;
+  background: var(--brown);
+}
+.slider-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+.slide-img {
+  min-width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  flex-shrink: 0;
+}
+/* Slide dots */
+.slider-dots {
+  position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 7px; z-index: 5;
+}
+.sdot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(255,255,255,0.4); cursor: pointer;
+  transition: all 0.3s; border: 1.5px solid rgba(255,255,255,0.5);
+}
+.sdot.active { background: var(--yellow); border-color: var(--yellow); transform: scale(1.3); }
+/* Prev/Next arrows */
+.slider-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(44,16,6,0.7); color: var(--yellow);
+  border: none; border-radius: 50%;
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 1rem; z-index: 5;
+  transition: all 0.2s; backdrop-filter: blur(4px);
+}
+.slider-arrow:hover { background: var(--orange); color: #fff; transform: translateY(-50%) scale(1.1); }
+.slider-prev { left: 10px; }
+.slider-next { right: 10px; }
+/* Overlay gradient on slider */
+.slider-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 80px;
+  background: linear-gradient(to top, rgba(26,10,3,0.7), transparent);
+  pointer-events: none; z-index: 4;
+}
+
+/* Info rows */
+.info-row { display:flex; align-items:flex-start; gap:12px; margin-bottom:1rem; }
+.info-icon { width:38px; height:38px; background:rgba(232,115,10,0.12); border-radius:9px; display:flex; align-items:center; justify-content:center; color:var(--orange); flex-shrink:0; }
+.info-label { font-size:0.7rem; color:var(--muted); font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+.info-value { font-size:0.88rem; font-weight:600; color:var(--brown); margin-top:1px; }
+.info-value a { color:var(--brown); text-decoration:none; }
+.info-value a:hover { color:var(--orange); }
+.amenity-tag { display:inline-flex; align-items:center; gap:5px; background:rgba(232,115,10,0.08); border:1px solid rgba(232,115,10,0.2); color:var(--brown-mid); font-size:0.74rem; font-weight:600; padding:3px 10px; border-radius:20px; margin:3px; }
+.timing-row { display:flex; justify-content:space-between; padding:0.45rem 0; border-bottom:1px solid var(--cream-dark); font-size:0.84rem; }
+.timing-row:last-child { border-bottom:none; }
+.timing-today { color:var(--orange) !important; font-weight:800 !important; }
+.map-box { border-radius:16px; overflow:hidden; box-shadow:var(--shadow-lg); height:300px; }
+.map-box iframe { width:100%; height:100%; border:0; }
+.social-btn { display:inline-flex; align-items:center; gap:6px; background:var(--brown); color:var(--yellow); border:none; border-radius:9px; padding:0.45rem 1rem; font-size:0.82rem; font-weight:600; text-decoration:none; transition:0.22s; font-family:'Poppins',sans-serif; margin:3px; }
+.social-btn:hover { background:var(--orange); color:#fff; transform:translateY(-2px); }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+      <li class="breadcrumb-item active">Our Branches</li>
+    </ol></nav>
+    <h1>आमच्या <span>शाखा</span></h1>
+    <p>Visit us at our locations across Maharashtra.</p>
+  </div>
+</section>
+
+<section style="padding:3rem 0 5rem;">
+  <div class="container">
+
+    <div class="reveal">
+      <span class="sec-label">Locations · ठिकाणे</span>
+      <h2 class="sec-title">आमच्या <span>शाखा</span></h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <!-- Branch Tabs -->
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:2rem;" class="reveal">
+      <button class="branch-btn active" data-branch="latur">☕ Latur (Main)</button>
+      <button class="branch-btn" data-branch="ahmedpur">📍 Ahmedpur</button>
+    </div>
+
+    <!-- ═══ LATUR BRANCH ═══ -->
+    <div class="branch-panel active" id="b-latur">
+      <div class="row g-4">
+
+        <div class="col-lg-5 reveal-left">
+          <!-- AUTO SLIDER -->
+          <div class="branch-slider" id="slider-latur">
+            <div class="slider-track" id="track-latur">
+              <!-- REPLACE: Add more real branch photos here -->
+              <img class="slide-img"
+                   src="{{ url_for('static',filename='images/mainlogo.jpg') }}"
+                   alt="Latur Branch 1"
+                   onerror="this.src='https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=700&q=80'">
+              <img class="slide-img"
+                   src="{{ url_for('static',filename='images/pouring_chai.webp') }}"
+                   alt="Latur Branch 2"
+                   onerror="this.src='https://images.unsplash.com/photo-1559305616-3f99cd43e353?w=700&q=80'">
+              <img class="slide-img"
+                   src="{{ url_for('static',filename='images/tea6.jpg') }}"
+                   alt="Latur Branch 3"
+                   onerror="this.src='https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=700&q=80'">
+            </div>
+            <div class="slider-overlay"></div>
+            <button class="slider-arrow slider-prev" onclick="slideMove('latur',-1)"><i class="bi bi-chevron-left"></i></button>
+            <button class="slider-arrow slider-next" onclick="slideMove('latur', 1)"><i class="bi bi-chevron-right"></i></button>
+            <div class="slider-dots" id="dots-latur">
+              <div class="sdot active" onclick="slideTo('latur',0)"></div>
+              <div class="sdot" onclick="slideTo('latur',1)"></div>
+              <div class="sdot" onclick="slideTo('latur',2)"></div>
+            </div>
+          </div>
+
+          <!-- Info Card -->
+          <div class="dkc-card mt-3" style="padding:1.5rem;">
+            <h3 style="font-family:'Baloo 2',sans-serif;font-weight:800;color:var(--brown);margin-bottom:0.4rem;">दादा कुंदा चहा — Latur</h3>
+            <span style="background:linear-gradient(135deg,var(--orange),var(--orange-light));color:#fff;font-size:0.7rem;font-weight:700;padding:3px 12px;border-radius:20px;">⭐ Main Branch · Since 2017</span>
+
+            <div class="mt-3">
+              <div class="info-row">
+                <div class="info-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                <div><div class="info-label">Address</div><div class="info-value">CH9F+38R, New Renapur Naka, Ambajogai Rd,<br>Sharda Nagar, Arvi, Latur – 413531</div></div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon"><i class="bi bi-telephone-fill"></i></div>
+                <div><div class="info-label">Phone Numbers</div><div class="info-value"><a href="tel:8484842200">84848 42200</a> · <a href="tel:9096405208">90964 05208</a></div></div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon"><i class="bi bi-star-fill"></i></div>
+                <div><div class="info-label">Google Rating</div><div class="info-value" style="color:var(--orange);">★★★★★ 4.8 · 4 Reviews</div></div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon"><i class="bi bi-clock-fill"></i></div>
+                <div><div class="info-label">Status</div><div class="info-value" style="color:var(--green);font-weight:700;">● Open Now</div></div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <a href="https://instagram.com/dada_kunda_chaha_" target="_blank" class="social-btn"><i class="bi bi-instagram"></i> @dada_kunda_chaha_</a>
+              <a href="https://wa.me/918484842200" target="_blank" class="social-btn" style="background:var(--green);"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+            </div>
+            <div class="d-flex gap-2 flex-wrap mb-3">
+              <a href="https://maps.google.com/?q=Dada+kunda+chaha+latur" target="_blank" class="btn-primary-dkc" style="font-size:0.82rem;padding:0.5rem 1rem;"><i class="bi bi-navigation-fill"></i> Directions</a>
+              <a href="{{ url_for('order') }}" class="btn-outline-dkc" style="font-size:0.82rem;padding:0.5rem 1rem;"><i class="bi bi-bag-fill"></i> Order</a>
+            </div>
+            <div>{% for a in ['Takeaway','Delivery','UPI/Card','Cash','Parking'] %}<span class="amenity-tag">{{ a }}</span>{% endfor %}</div>
+          </div>
+        </div>
+
+        <div class="col-lg-7 reveal-right">
+          <div class="map-box mb-3">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3789.1!2d76.5812!3d18.4088!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDI0JzMxLjciTiA3NsKwMzQnNTIuMyJF!5e0!3m2!1sen!2sin!4v1" allowfullscreen loading="lazy" title="Latur Branch"></iframe>
+          </div>
+          <div class="dkc-card" style="padding:1.4rem;">
+            <div class="info-label mb-3">Weekly Timings · वेळ</div>
+            <div class="timing-row"><span style="color:var(--muted);">Monday – Friday</span><span style="font-weight:700;color:var(--brown);">6:00 AM – 10:00 PM</span></div>
+            <div class="timing-row timing-today"><span>Saturday (Today)</span><span>6:00 AM – 11:00 PM</span></div>
+            <div class="timing-row"><span style="color:var(--muted);">Sunday</span><span style="font-weight:700;color:var(--brown);">6:00 AM – 11:00 PM</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ AHMEDPUR BRANCH ═══ -->
+    <div class="branch-panel" id="b-ahmedpur">
+      <div class="row g-4">
+
+        <div class="col-lg-5 reveal-left">
+          <!-- AUTO SLIDER -->
+          <div class="branch-slider" id="slider-ahmedpur">
+            <div class="slider-track" id="track-ahmedpur">
+              <img class="slide-img"
+                   src="{{ url_for('static',filename='images/tea2.jpg') }}"
+                   alt="Ahmedpur Branch 1"
+                   onerror="this.src='https://images.unsplash.com/photo-1559305616-3f99cd43e353?w=700&q=80'">
+              <img class="slide-img"
+                   src="{{ url_for('static',filename='images/tea3.jpg') }}"
+                   alt="Ahmedpur Branch 2"
+                   onerror="this.src='https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=700&q=80'">
+              <img class="slide-img"
+                   src="{{ url_for('static',filename='images/pouring_chai.webp') }}"
+                   alt="Ahmedpur Branch 3"
+                   onerror="this.src='https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=700&q=80'">
+            </div>
+            <div class="slider-overlay"></div>
+            <button class="slider-arrow slider-prev" onclick="slideMove('ahmedpur',-1)"><i class="bi bi-chevron-left"></i></button>
+            <button class="slider-arrow slider-next" onclick="slideMove('ahmedpur', 1)"><i class="bi bi-chevron-right"></i></button>
+            <div class="slider-dots" id="dots-ahmedpur">
+              <div class="sdot active" onclick="slideTo('ahmedpur',0)"></div>
+              <div class="sdot" onclick="slideTo('ahmedpur',1)"></div>
+              <div class="sdot" onclick="slideTo('ahmedpur',2)"></div>
+            </div>
+          </div>
+
+          <div class="dkc-card mt-3" style="padding:1.5rem;">
+            <h3 style="font-family:'Baloo 2',sans-serif;font-weight:800;color:var(--brown);margin-bottom:0.4rem;">दादा कुंदा चहा — Ahmedpur</h3>
+            <span style="background:linear-gradient(135deg,var(--orange),var(--orange-light));color:#fff;font-size:0.7rem;font-weight:700;padding:3px 12px;border-radius:20px;">📍 Branch No. 1 · Franchise</span>
+
+            <div class="mt-3">
+              <div class="info-row">
+                <div class="info-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                <div><div class="info-label">Address</div><div class="info-value">Near SS Mobile, Ahmedpur,<br>Latur District, Maharashtra</div></div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon"><i class="bi bi-person-fill"></i></div>
+                <div><div class="info-label">Franchise Owner</div><div class="info-value" style="color:var(--orange);">Shubham Reddy · Marathi Vlogger</div></div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon"><i class="bi bi-telephone-fill"></i></div>
+                <div><div class="info-label">Phone</div><div class="info-value"><a href="tel:8767525488">87675 25488</a></div></div>
+              </div>
+              <div class="info-row">
+                <div class="info-icon"><i class="bi bi-clock-fill"></i></div>
+                <div><div class="info-label">Status</div><div class="info-value" style="color:var(--green);font-weight:700;">● Open Now</div></div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <a href="https://instagram.com/dada_kunda_chaha_ahmedpur" target="_blank" class="social-btn"><i class="bi bi-instagram"></i> @dada_kunda_chaha_ahmedpur</a>
+              <a href="https://instagram.com/shubham_reddy_009" target="_blank" class="social-btn" style="background:linear-gradient(135deg,#833ab4,#e1306c);"><i class="bi bi-instagram"></i> @shubham_reddy_009</a>
+              <a href="https://wa.me/918767525488" target="_blank" class="social-btn mt-1" style="background:var(--green);"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+            </div>
+            <div class="d-flex gap-2 flex-wrap mb-3">
+              <a href="https://maps.google.com/?q=Near+SS+Mobile+Ahmedpur+Latur" target="_blank" class="btn-primary-dkc" style="font-size:0.82rem;padding:0.5rem 1rem;"><i class="bi bi-navigation-fill"></i> Directions</a>
+              <a href="{{ url_for('order') }}" class="btn-outline-dkc" style="font-size:0.82rem;padding:0.5rem 1rem;"><i class="bi bi-bag-fill"></i> Order</a>
+            </div>
+            <div>{% for a in ['Takeaway','Delivery','UPI/Cash'] %}<span class="amenity-tag">{{ a }}</span>{% endfor %}</div>
+          </div>
+        </div>
+
+        <div class="col-lg-7 reveal-right">
+          <div class="map-box mb-3">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3789.5!2d76.5700!3d18.0400!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDAyJzI0LjAiTiA3NsKwMzQnMTIuMCJF!5e0!3m2!1sen!2sin!4v1" allowfullscreen loading="lazy" title="Ahmedpur Branch"></iframe>
+          </div>
+          <div class="dkc-card" style="padding:1.4rem;">
+            <div class="info-label mb-3">Weekly Timings · वेळ</div>
+            <div class="timing-row"><span style="color:var(--muted);">Monday – Friday</span><span style="font-weight:700;color:var(--brown);">7:00 AM – 10:00 PM</span></div>
+            <div class="timing-row timing-today"><span>Saturday (Today)</span><span>7:00 AM – 11:00 PM</span></div>
+            <div class="timing-row"><span style="color:var(--muted);">Sunday</span><span style="font-weight:700;color:var(--brown);">7:00 AM – 11:00 PM</span></div>
+          </div>
+          <!-- Owner card -->
+          <div class="dkc-card mt-3 reveal" style="padding:1.2rem;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--yellow));display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;">👨</div>
+              <div>
+                <div style="font-family:'Baloo 2',sans-serif;font-weight:800;color:var(--brown);">Shubham Reddy</div>
+                <div style="font-size:0.76rem;color:var(--muted);">Franchise Owner · Ahmedpur</div>
+                <div style="font-size:0.73rem;color:var(--orange);">📸 10K Instagram · ▶️ 40K YouTube · Marathi Vlogger</div>
+              </div>
+              <a href="{{ url_for('franchise') }}" class="btn-outline-dkc ms-auto" style="font-size:0.78rem;padding:0.38rem 0.9rem;white-space:nowrap;">View Profile</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// ── Branch tabs
+document.querySelectorAll('.branch-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.branch-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.branch-panel').forEach(p => p.classList.remove('active'));
+    this.classList.add('active');
+    document.getElementById('b-' + this.dataset.branch).classList.add('active');
+    window.scrollTo({ top: 200, behavior: 'smooth' });
+  });
+});
+
+// ── Slider logic
+var sliders = { latur: 0, ahmedpur: 0 };
+var sliderCount = { latur: 3, ahmedpur: 3 };
+
+function slideTo(id, index) {
+  sliders[id] = index;
+  var track = document.getElementById('track-' + id);
+  if (track) track.style.transform = 'translateX(-' + (index * 100) + '%)';
+  var dots = document.querySelectorAll('#dots-' + id + ' .sdot');
+  dots.forEach(function(d, i) { d.classList.toggle('active', i === index); });
+}
+
+function slideMove(id, dir) {
+  var next = (sliders[id] + dir + sliderCount[id]) % sliderCount[id];
+  slideTo(id, next);
+}
+
+// ── Auto-slide every 3 seconds
+function autoSlide() {
+  ['latur', 'ahmedpur'].forEach(function(id) {
+    slideMove(id, 1);
+  });
+}
+setInterval(autoSlide, 3000);
+</script>
+{% endblock %}

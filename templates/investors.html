@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Investors – Dada Kunda Chaha{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="container">
+  <nav aria-label="breadcrumb"><ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+    <li class="breadcrumb-item active">Investors</li>
+  </ol></nav>
+  <h1>Invest in <span>Dada Kunda Chaha</span></h1>
+  <p>Be part of Maharashtra's fastest-growing chai brand.</p>
+</div></section>
+
+<section style="padding:3.5rem 0 5rem;">
+  <div class="container">
+
+    <!-- Numbers -->
+    <div class="row g-3 mb-5">
+      {% for num,label in [('₹12L+','Annual Revenue'),('500+','Daily Cups Sold'),('2','Active Branches'),('2+','Years Legacy')] %}
+      <div class="col-6 col-md-3">
+        <div class="dkc-card" style="padding:1.5rem;text-align:center;">
+          <div style="font-size:1.9rem;font-weight:800;color:var(--brown);">{{ num }}</div>
+          <div style="font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:0.3rem;">{{ label }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6">
+        <span class="sec-label">Opportunity</span>
+        <h2 class="sec-title">Why <span>Invest?</span></h2>
+        <div class="sec-line"></div>
+
+        {% for point in [
+          ('🍵', 'Proven Brand', '3+ years of customer trust in latur. Known name, loyal customer base.'),
+          ('📈', 'Growing Market', 'India chai market is ₹35,000 Cr. Organized segment growing at 15% YoY.'),
+          ('🏪', 'Franchise Model', 'Simple, low-cost franchise model ready for pan-Maharashtra expansion.'),
+          ('💰', 'Strong Returns', 'Average ROI of 28% for existing franchise partners.'),
+        ] %}
+        <div style="display:flex;gap:14px;margin-bottom:1.2rem;">
+          <div style="width:42px;height:42px;background:rgba(240,192,64,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;">{{ point[0] }}</div>
+          <div>
+            <div style="font-weight:700;color:var(--brown);margin-bottom:0.2rem;">{{ point[1] }}</div>
+            <div style="font-size:0.83rem;color:var(--muted);line-height:1.5;">{{ point[2] }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="col-md-6">
+        <div class="dkc-card" style="padding:1.8rem;">
+          <h4 style="font-weight:800;color:var(--brown);margin-bottom:0.4rem;">Interested in Investing?</h4>
+          <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1.2rem;">Fill this form and our team will contact you within 48 hours.</p>
+          <!-- REPLACE: Update form action or connect to email service -->
+          <form method="POST" action="{{ url_for('investors') }}">
+            <div class="mb-3">
+              <label class="form-label">Full Name</label>
+              <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" name="email" class="form-control" placeholder="you@email.com" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Phone</label>
+              <input type="tel" name="phone" class="form-control" placeholder="+91 98765 XXXXX" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Investment Range</label>
+              <select name="amount" class="form-select">
+                <option>₹5L – ₹10L</option>
+                <option>₹10L – ₹25L</option>
+                <option>₹25L – ₹50L</option>
+                <option>₹50L+</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Message (optional)</label>
+              <textarea name="message" class="form-control" rows="2" style="resize:none;" placeholder="Any questions or notes…"></textarea>
+            </div>
+            <button type="submit" class="btn-primary-dkc" style="width:100%;text-align:center;">
+              Submit Interest →
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% block title %}Contact – दादा कुंदा चहा{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Home</a></li>
+      <li class="breadcrumb-item active">Contact</li>
+    </ol></nav>
+    <h1>📞 <span>संपर्क</span> करा</h1>
+    <p>Get in Touch with दादा कुंदा चहा — We'd love to hear from you!</p>
+  </div>
+</section>
+
+<section style="padding:3.5rem 0 5rem;">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- LEFT: Contact Info Cards -->
+      <div class="col-lg-5">
+        <div class="reveal">
+          <span class="sec-label">संपर्क माहिती</span>
+          <h2 class="sec-title">आमच्याशी <span>बोला</span></h2>
+          <div class="sec-line"></div>
+        </div>
+
+        <!-- Main Branch -->
+        <div class="dkc-card reveal" style="padding:1.4rem;margin-bottom:1rem;border-left:4px solid var(--orange);">
+          <div style="font-family:'Baloo 2',sans-serif;font-weight:800;color:var(--brown);margin-bottom:0.8rem;font-size:1rem;">
+            ☕ Main Branch — Latur
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:0.7rem;">
+            <i class="bi bi-geo-alt-fill" style="color:var(--orange);margin-top:2px;flex-shrink:0;"></i>
+            <span style="font-size:0.85rem;color:var(--brown);">CH9F+38R, New Renapur Naka, Ambajogai Rd, Sharda Nagar, Arvi, Latur – 413531</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:0.5rem;">
+            <i class="bi bi-telephone-fill" style="color:var(--orange);flex-shrink:0;"></i>
+            <div>
+              <a href="tel:8484842200" style="color:var(--brown);font-weight:600;text-decoration:none;font-size:0.88rem;">84848 42200</a>
+              <span style="color:var(--muted);margin:0 5px;">·</span>
+              <a href="tel:9096405208" style="color:var(--brown);font-weight:600;text-decoration:none;font-size:0.88rem;">90964 05208</a>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <i class="bi bi-instagram" style="color:var(--orange);flex-shrink:0;"></i>
+            <a href="https://instagram.com/dada_kunda_chaha_" target="_blank" style="color:var(--orange);font-weight:600;text-decoration:none;font-size:0.85rem;">@dada_kunda_chaha_</a>
+          </div>
+        </div>
+
+        <!-- Ahmedpur Branch - Shubham Reddy -->
+        <div class="dkc-card reveal" style="padding:1.4rem;margin-bottom:1rem;border-left:4px solid var(--yellow);">
+          <div style="font-family:'Baloo 2',sans-serif;font-weight:800;color:var(--brown);margin-bottom:0.8rem;font-size:1rem;">
+            📍 Ahmedpur Branch — Shubham Reddy
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:0.7rem;">
+            <i class="bi bi-geo-alt-fill" style="color:var(--yellow);margin-top:2px;flex-shrink:0;"></i>
+            <span style="font-size:0.85rem;color:var(--brown);">Near SS Mobile, Ahmedpur, Latur District, Maharashtra</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:0.5rem;">
+            <i class="bi bi-telephone-fill" style="color:var(--yellow);flex-shrink:0;"></i>
+            <a href="tel:8767525488" style="color:var(--brown);font-weight:600;text-decoration:none;font-size:0.88rem;">87675 25488</a>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:0.5rem;">
+            <i class="bi bi-envelope-fill" style="color:var(--yellow);flex-shrink:0;"></i>
+            <a href="mailto:shubhamreddy@gmail.com" style="color:var(--brown);font-weight:600;text-decoration:none;font-size:0.85rem;">shubhamreddy@gmail.com</a>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <i class="bi bi-instagram" style="color:var(--yellow);flex-shrink:0;"></i>
+            <a href="https://instagram.com/shubham_reddy_009" target="_blank" style="color:var(--orange);font-weight:600;text-decoration:none;font-size:0.85rem;">@shubham_reddy_009</a>
+          </div>
+        </div>
+
+        <!-- Social Links -->
+        <div class="dkc-card reveal" style="padding:1.2rem;">
+          <div style="font-size:0.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:0.8rem;">
+            Follow Us · आम्हाला फॉलो करा
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="https://instagram.com/dada_kunda_chaha_" target="_blank"
+               style="display:inline-flex;align-items:center;gap:6px;background:var(--brown);color:var(--yellow);border-radius:9px;padding:0.45rem 1rem;font-size:0.82rem;font-weight:600;text-decoration:none;transition:0.2s;"
+               onmouseover="this.style.background='var(--orange)';this.style.color='white'"
+               onmouseout="this.style.background='var(--brown)';this.style.color='var(--yellow)'">
+              <i class="bi bi-instagram"></i> Main
+            </a>
+            <a href="https://instagram.com/dada_kunda_chaha_ahmedpur" target="_blank"
+               style="display:inline-flex;align-items:center;gap:6px;background:var(--brown);color:var(--yellow);border-radius:9px;padding:0.45rem 1rem;font-size:0.82rem;font-weight:600;text-decoration:none;transition:0.2s;"
+               onmouseover="this.style.background='var(--orange)';this.style.color='white'"
+               onmouseout="this.style.background='var(--brown)';this.style.color='var(--yellow)'">
+              <i class="bi bi-instagram"></i> Ahmedpur
+            </a>
+            <a href="https://wa.me/918484842200" target="_blank"
+               style="display:inline-flex;align-items:center;gap:6px;background:var(--green);color:white;border-radius:9px;padding:0.45rem 1rem;font-size:0.82rem;font-weight:600;text-decoration:none;transition:0.2s;"
+               onmouseover="this.style.opacity='0.85'"
+               onmouseout="this.style.opacity='1'">
+              <i class="bi bi-whatsapp"></i> WhatsApp
+            </a>
+            <a href="https://instagram.com/shubham_reddy_009" target="_blank"
+               style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#833ab4,#e1306c);color:white;border-radius:9px;padding:0.45rem 1rem;font-size:0.82rem;font-weight:600;text-decoration:none;transition:0.2s;"
+               onmouseover="this.style.opacity='0.85'"
+               onmouseout="this.style.opacity='1'">
+              <i class="bi bi-instagram"></i> Shubham Reddy
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Contact Form -->
+      <div class="col-lg-7">
+        <div class="dkc-card reveal-right" style="padding:1.8rem;border-top:4px solid var(--orange);">
+          <h4 style="font-family:'Baloo 2',sans-serif;font-weight:800;color:var(--brown);margin-bottom:0.3rem;">
+            ✉️ आम्हाला संदेश पाठवा
+          </h4>
+          <p style="font-size:0.84rem;color:var(--muted);margin-bottom:1.2rem;">
+            Send us a message — we reply within 24 hours.
+          </p>
+          <form method="POST" action="{{ url_for('contact') }}">
+            <div class="row g-2 mb-3">
+              <div class="col-sm-6">
+                <label class="form-label">Your Name · नाव</label>
+                <input type="text" name="name" class="form-control" placeholder="Rahul Patil" required>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label">Phone · फोन</label>
+                <input type="tel" name="phone" class="form-control" placeholder="98765 XXXXX">
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" name="email" class="form-control" placeholder="you@email.com">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Subject · विषय</label>
+              <select name="subject" class="form-select">
+                <option>Order Issue</option>
+                <option>Franchise Inquiry</option>
+                <option>Feedback / Suggestion</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Message · संदेश</label>
+              <textarea name="message" class="form-control" rows="4" placeholder="Write your message here…" required style="resize:none;"></textarea>
+            </div>
+            <button type="submit" class="btn-primary-dkc" style="width:100%;text-align:center;">
+              Send Message →
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Google Map — Ahmedpur -->
+    <div class="reveal mt-4">
+      <div style="border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);height:300px;">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3789.5!2d76.5700!3d18.0400!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcf!2sAhmedpur!5e0!3m2!1sen!2sin!4v1"
+          width="100%" height="100%" style="border:0;" allowfullscreen loading="lazy"
+          title="Ahmedpur Branch Location">
+        </iframe>
+      </div>
+      <p style="font-size:0.78rem;color:var(--muted);margin-top:0.5rem;text-align:center;">
+        📍 Ahmedpur Branch — Near SS Mobile, Ahmedpur, Latur District
+      </p>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% block title %}Order – दादा कुंदा चहा{% endblock %}
+
+{% block extra_css %}
+<style>
+.order-hero { background:linear-gradient(135deg,#1A0A03,#2C1006); padding:2.5rem 0; border-bottom:3px solid var(--orange); }
+.order-hero h1 { font-family:'Baloo 2',sans-serif; font-size:2.2rem; font-weight:800; color:var(--cream); }
+.order-hero h1 span { color:var(--yellow); }
+
+.chips-row { display:flex; gap:10px; overflow-x:auto; scrollbar-width:none; padding-bottom:6px; }
+.chips-row::-webkit-scrollbar { display:none; }
+
+/* Rating stars */
+.star-rating { display:inline-flex; gap:2px; }
+.star { font-size:0.85rem; color:#ccc; cursor:pointer; transition:color 0.15s, transform 0.15s; }
+.star.filled { color:#F5C518; }
+.star:hover  { transform:scale(1.2); }
+.rating-count { font-size:0.72rem; color:var(--muted); margin-left:4px; }
+
+/* Item card with rating */
+.tea-card-img-wrap { height:170px; overflow:hidden; border-radius:14px 14px 0 0; background:var(--cream-dark); position:relative; }
+.tea-card-img { width:100%; height:100%; object-fit:cover; object-position:center; transition:transform 0.4s ease; display:block; }
+.dkc-card:hover .tea-card-img { transform:scale(1.08); }
+.tea-card-img-wrap::after { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--yellow),var(--orange),var(--red)); }
+
+#search-info { font-size:0.82rem; color:var(--muted); min-height:20px; }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="order-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb" style="background:none;padding:0;margin-bottom:0.8rem;">
+      <li class="breadcrumb-item"><a href="{{ url_for('index') }}" style="color:var(--yellow);text-decoration:none;font-size:0.82rem;">Home</a></li>
+      <li class="breadcrumb-item active" style="color:rgba(253,246,236,0.45);font-size:0.82rem;">Order</li>
+    </ol></nav>
+    <h1>🛒 Order <span>Online</span></h1>
+    <p style="color:rgba(253,246,236,0.6);font-size:0.92rem;margin-top:0.4rem;">Pick your favourite chai — hot delivery in 20 mins!</p>
+  </div>
+</section>
+
+<section style="padding:3rem 0 5rem;background:var(--cream);">
+  <div class="container">
+
+    <div class="reveal">
+      <span class="sec-label">Full Menu · पूर्ण मेनू</span>
+      <h2 class="sec-title">Choose Your <span>Chai</span></h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <!-- Category chips -->
+    <div class="chips-row mb-3 reveal">
+      <a href="#" class="cat-chip active" data-cat="all">🍵 All</a>
+      <a href="#" class="cat-chip" data-cat="special">⭐ Special</a>
+      <a href="#" class="cat-chip" data-cat="masala">🌶️ Masala</a>
+      <a href="#" class="cat-chip" data-cat="cutting">✂️ Cutting</a>
+      <a href="#" class="cat-chip" data-cat="milk">🥛 Milk</a>
+      <a href="#" class="cat-chip" data-cat="herbal">🌿 Herbal</a>
+      <a href="#" class="cat-chip" data-cat="cold">🧊 Cold coffee</a>
+    </div>
+    <div class="mb-3" id="search-info"></div>
+
+    <div class="row g-3" id="teaGrid">
+      {% for item in items %}
+      <div class="col-6 col-md-4 col-lg-3 tea-item reveal"
+           data-name="{{ item.name|lower }}"
+           data-cat="{{ item.category|lower }}">
+        <div class="dkc-card h-100">
+          <div class="tea-card-img-wrap">
+            <img class="tea-card-img"
+                 src="{{ url_for('static', filename='images/' + (item.image or 'tea1.jpg')) }}"
+                 alt="{{ item.name }}"
+                 onerror="this.src='https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?w=400&q=80'">
+          </div>
+          <div class="tea-card-body">
+            <div class="tea-card-name"><span class="veg-dot"></span>{{ item.name }}</div>
+            <div class="tea-card-desc">{{ item.description or 'Freshly brewed chai' }}</div>
+
+            <!-- Live Rating Stars -->
+            <div class="d-flex align-items-center mb-1" id="rating-row-{{ loop.index }}">
+              <div class="star-rating" id="stars-{{ loop.index }}"
+                   data-item="{{ item.name }}" data-index="{{ loop.index }}">
+                {% for s in range(1,6) %}
+                <span class="star {% if item.rating_avg >= s %}filled{% endif %}"
+                      data-val="{{ s }}"
+                      onclick="submitRating('{{ item.name }}', {{ s }}, {{ loop.index }})">★</span>
+                {% endfor %}
+              </div>
+              <span class="rating-count" id="rcount-{{ loop.index }}">
+                {% if item.rating_cnt > 0 %}
+                  {{ item.rating_avg }} ({{ item.rating_cnt }})
+                {% else %}
+                  Rate this
+                {% endif %}
+              </span>
+            </div>
+
+            <div class="d-flex align-items-center mb-2">
+              <span class="tea-price">₹{{ item.price }}</span>
+              {% if item.discount %}
+                <span class="tea-price-old">₹{{ (item.price / (1 - item.discount/100))|int }}</span>
+                <span class="discount-tag">{{ item.discount }}%</span>
+              {% endif %}
+            </div>
+            <button class="btn-add"
+                    onclick="addToCart(this,'{{ item.name }}',{{ item.price }})">
+              <span class="btn-text">+ Add to Cart</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      {% else %}
+      <!-- Fallback static items if database empty -->
+      <div class="col-12"><p style="color:var(--muted);text-align:center;padding:2rem;">Loading menu items...</p></div>
+      {% endfor %}
+    </div>
+
+    <div id="no-results" style="text-align:center;padding:2rem;color:var(--muted);display:none;">
+      <p style="font-size:2rem;">🔍</p><p>No tea found.</p>
+    </div>
+
+    <div class="text-center mt-4 reveal">
+      <a href="{{ url_for('cart') }}" class="btn-primary-dkc">View Cart & Checkout →</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// ── Live rating submit
+function submitRating(itemName, val, idx) {
+  fetch('/rate_item', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ item_name: itemName, rating: val, review: '' })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.status === 'login') {
+      window.location.href = '/login';
+      return;
+    }
+    if (data.status === 'ok') {
+      // Update stars visually
+      const starsEl = document.getElementById('stars-' + idx);
+      starsEl.querySelectorAll('.star').forEach(function(s, i) {
+        s.classList.toggle('filled', i < val);
+      });
+      document.getElementById('rcount-' + idx).textContent =
+        data.avg + ' (' + data.count + ')';
+    }
+  });
+}
+
+// ── Category chips
+document.querySelectorAll('.cat-chip').forEach(function(chip) {
+  chip.addEventListener('click', function(e) {
+    e.preventDefault();
+    document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+    this.classList.add('active');
+    var cat = this.dataset.cat;
+    var items = document.querySelectorAll('.tea-item');
+    var shown = 0;
+    items.forEach(function(item) {
+      var c = (item.dataset.cat || '');
+      if (cat === 'all' || c.includes(cat)) { item.style.display=''; shown++; }
+      else item.style.display = 'none';
+    });
+    document.getElementById('no-results').style.display = shown===0 ? 'block':'none';
+  });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>All Orders – Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+  :root{--brown:#3B1F0E;--orange:#E8730A;--yellow:#F5C518;--green:#1E7C45;}
+  body{font-family:'Poppins',sans-serif;background:#f5f5f5;margin:0;padding:2rem;}
+  .page-card{background:#fff;border-radius:16px;padding:1.5rem;box-shadow:0 4px 20px rgba(0,0,0,0.08);}
+  .page-title{font-family:'Baloo 2',sans-serif;font-size:1.4rem;font-weight:800;color:var(--brown);margin-bottom:1.2rem;display:flex;justify-content:space-between;align-items:center;}
+  .btn-back{background:#f0f0f0;color:#333;border:none;border-radius:10px;padding:0.45rem 1.2rem;font-size:0.82rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;font-family:'Poppins',sans-serif;}
+  .btn-back:hover{background:#e0e0e0;color:#333;}
+  .table{font-size:0.82rem;}
+  .table th{background:rgba(59,31,14,0.05);color:var(--brown);font-weight:700;font-size:0.76rem;text-transform:uppercase;letter-spacing:0.5px;border:none;}
+  .table td{vertical-align:middle;border-color:#f0f0f0;}
+  .status-select{font-size:0.78rem;border:1px solid #ddd;border-radius:8px;padding:3px 8px;font-family:'Poppins',sans-serif;cursor:pointer;}
+  .order-items-list{font-size:0.74rem;color:#666;line-height:1.6;}
+  .badge-status{padding:3px 10px;border-radius:20px;font-size:0.68rem;font-weight:700;}
+  .s-placed          {background:#fff3cd;color:#856404;}
+  .s-confirmed       {background:#cce5ff;color:#004085;}
+  .s-preparing       {background:#fff3cd;color:#856404;}
+  .s-out_for_delivery{background:#d1ecf1;color:#0c5460;}
+  .s-delivered       {background:#d4edda;color:#155724;}
+  .s-cancelled       {background:#f8d7da;color:#721c24;}
+  </style>
+</head>
+<body>
+
+<div class="page-card">
+  <div class="page-title">
+    🛒 All Orders ({{ orders|length }})
+    <a href="{{ url_for('admin_dashboard') }}" class="btn-back">← Dashboard</a>
+  </div>
+
+  {% if orders %}
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Customer</th>
+          <th>Items</th>
+          <th>Total</th>
+          <th>Payment</th>
+          <th>Order Status</th>
+          <th>Date</th>
+          <th>Update Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+        <tr>
+          <td style="font-weight:700;color:var(--brown);">#{{ order.id }}</td>
+          <td>
+            <div style="font-weight:600;">{{ order.uname }}</div>
+            <div style="font-size:0.72rem;color:#888;">{{ order.email }}</div>
+          </td>
+          <td>
+            <div class="order-items-list">
+              {% for it in order.items %}
+                {{ it.name }} ×{{ it.qty }}<br>
+              {% endfor %}
+            </div>
+          </td>
+          <td style="font-weight:800;color:var(--brown);">₹{{ order.total_price|int }}</td>
+          <td>
+            <div style="font-size:0.78rem;">{{ order.payment_method|upper }}</div>
+            <div style="font-size:0.72rem;color:{% if order.payment_status=='paid' %}var(--green){% else %}#856404{% endif %};font-weight:700;">
+              {{ order.payment_status|title }}
+            </div>
+            {% if order.address %}
+            <div style="font-size:0.68rem;color:#999;margin-top:2px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="{{ order.address }}">
+              📍 {{ order.address }}
+            </div>
+            {% endif %}
+          </td>
+          <td>
+            <span class="badge-status s-{{ order.order_status }}">
+              {{ order.order_status|replace('_',' ')|title }}
+            </span>
+          </td>
+          <td style="font-size:0.74rem;color:#888;">{{ order.order_date }}</td>
+          <td>
+            <select class="status-select"
+                    onchange="updateStatus({{ order.id }}, this.value)">
+              {% for s in ['placed','confirmed','preparing','out_for_delivery','delivered','cancelled'] %}
+              <option value="{{ s }}" {% if order.order_status==s %}selected{% endif %}>
+                {{ s|replace('_',' ')|title }}
+              </option>
+              {% endfor %}
+            </select>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% else %}
+  <div style="text-align:center;padding:3rem;color:#888;">
+    <div style="font-size:3rem;margin-bottom:1rem;">🛒</div>
+    <p>No orders yet.</p>
+  </div>
+  {% endif %}
+</div>
+
+<script>
+function updateStatus(orderId, status) {
+  if (confirm('Update order #' + orderId + ' to "' + status.replace('_',' ') + '"?')) {
+    window.location.href = '/admin/update_order_status/' + orderId + '/' + status;
+  }
+}
+</script>
+</body>
+</html>

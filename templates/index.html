@@ -1,0 +1,498 @@
+{% extends "base.html" %}
+{% block title %}दादा कुंदा चहा – Fresh Chaha Anytime{% endblock %}
+
+{% block extra_css %}
+<style>
+/* ══ HERO ══ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex; align-items: center;
+  overflow: hidden;
+  background: #1A0A03;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url("{{ url_for('static', filename='images/logo.jpg') }}");
+  background-size: cover; background-position: center;
+  filter: brightness(0.15) saturate(0.5);
+  z-index: 0;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg,
+    rgba(26,10,3,0.97) 0%,
+    rgba(44,16,6,0.92) 35%,
+    rgba(92,46,16,0.8) 70%,
+    rgba(232,115,10,0.25) 100%);
+  z-index: 1;
+}
+/* Decorative glow spots */
+.hero-glow-1 {
+  position: absolute; width:600px; height:600px; border-radius:50%;
+  background: radial-gradient(circle, rgba(245,197,24,0.1) 0%, transparent 70%);
+  top:-150px; right:-150px; z-index:1; pointer-events:none;
+  animation: glowPulse 5s ease-in-out infinite;
+}
+.hero-glow-2 {
+  position: absolute; width:400px; height:400px; border-radius:50%;
+  background: radial-gradient(circle, rgba(232,115,10,0.08) 0%, transparent 70%);
+  bottom:-100px; left:-100px; z-index:1; pointer-events:none;
+  animation: glowPulse 7s ease-in-out infinite reverse;
+}
+@keyframes glowPulse { 0%,100%{transform:scale(1);opacity:0.7} 50%{transform:scale(1.3);opacity:1} }
+
+.hero-container { position:relative; z-index:3; padding: 2rem 0; }
+
+/* ── LEFT TEXT ── */
+.hero-eyebrow {
+  display: inline-flex; align-items:center; gap:8px;
+  background: rgba(232,115,10,0.2);
+  border: 1px solid rgba(232,115,10,0.5);
+  color: #F5A623; font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 0.3rem 1rem; border-radius: 20px;
+  margin-bottom: 1.2rem;
+  animation: fadeUp 0.6s ease both;
+}
+.hero-title-marathi {
+  font-family: 'Baloo 2', sans-serif;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 900;
+  color: #F5C518;
+  line-height: 1.0;
+  text-shadow:
+    0 0 30px rgba(245,197,24,0.5),
+    0 4px 20px rgba(232,115,10,0.4);
+  animation: fadeUp 0.7s 0.1s ease both;
+  letter-spacing: 1px;
+}
+.hero-title-english {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  color: rgba(253,246,236,0.7);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 0.3rem;
+  animation: fadeUp 0.7s 0.2s ease both;
+  display: block;
+}
+.hero-tagline {
+  font-size: 1rem; color: rgba(253,246,236,0.65);
+  margin: 1rem 0 2rem; line-height: 1.7;
+  animation: fadeUp 0.7s 0.3s ease both;
+}
+
+/* Search */
+.hero-search {
+  background: #fff; border-radius: 50px;
+  padding: 6px 6px 6px 20px;
+  display: flex; align-items: center;
+  max-width: 500px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+  animation: fadeUp 0.7s 0.35s ease both;
+  transition: box-shadow 0.3s;
+  margin-bottom: 1.5rem;
+}
+.hero-search:focus-within { box-shadow: 0 10px 40px rgba(232,115,10,0.4); }
+.hero-search input { border:none; outline:none; flex:1; font-size:0.92rem; background:transparent; font-family:'Poppins',sans-serif; }
+.hero-search input::placeholder { color:#bbb; }
+.hero-search button {
+  background: linear-gradient(135deg,#E8730A,#F5A623);
+  border: none; border-radius: 40px; padding: 0.58rem 1.4rem;
+  font-weight: 700; font-size: 0.88rem; color: #fff;
+  cursor: pointer; font-family: 'Poppins', sans-serif;
+  transition: 0.2s; box-shadow: 0 3px 12px rgba(232,115,10,0.5);
+}
+.hero-search button:hover { transform: scale(1.05); }
+
+.hero-btns { animation: fadeUp 0.7s 0.45s ease both; }
+.hero-trust { animation: fadeUp 0.7s 0.55s ease both; }
+
+/* ── RIGHT: 4 IMAGE HOLDERS ── */
+.hero-images-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 12px;
+  height: 480px;
+  animation: fadeRight 0.9s 0.2s ease both;
+}
+.hero-img-card {
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+  border: 2px solid rgba(245,197,24,0.2);
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.35s;
+}
+.hero-img-card:hover {
+  transform: scale(1.04) translateY(-4px);
+  box-shadow: 0 16px 48px rgba(232,115,10,0.45);
+  border-color: rgba(245,197,24,0.6);
+  z-index: 2;
+}
+/* First card spans 2 rows */
+.hero-img-card.big {
+  grid-row: span 2;
+}
+.hero-img-card img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  display: block;
+  transition: transform 0.5s ease;
+  /* Inverted/warm filter on pouring image */
+}
+.hero-img-card:hover img { transform: scale(1.1); }
+.hero-img-card.invert-img img {
+  filter: invert(1) hue-rotate(175deg) saturate(1.6) brightness(1.1);
+}
+/* Overlay label on each image card */
+.img-card-label {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 0.8rem 0.9rem 0.7rem;
+  background: linear-gradient(to top, rgba(26,10,3,0.9), transparent);
+  color: #F5C518;
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 700; font-size: 0.88rem;
+  transition: opacity 0.3s;
+}
+/* Glow badge on card */
+.img-live-badge {
+  position: absolute; top: 10px; right: 10px;
+  background: rgba(26,10,3,0.85);
+  color: #F5C518; font-size: 0.68rem; font-weight: 700;
+  padding: 3px 8px; border-radius: 20px;
+  border: 1px solid rgba(245,197,24,0.3);
+  display: flex; align-items: center; gap: 5px;
+}
+.live-dot { width:6px; height:6px; border-radius:50%; background:#2ecc71; animation:livePulse 1.5s ease infinite; }
+@keyframes livePulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.5);opacity:0.6} }
+
+/* ══ MARQUEE ══ */
+.marquee-strip {
+  background: linear-gradient(90deg,#E8730A,#F5A623,#F5C518,#F5A623,#E8730A);
+  padding: 0.6rem 0; overflow:hidden; white-space:nowrap;
+}
+.marquee-inner {
+  display: inline-block;
+  animation: marquee 22s linear infinite;
+  font-family: 'Baloo 2',sans-serif; font-weight:700;
+  font-size:0.92rem; color:#2C1006;
+}
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.msep { margin:0 1.5rem; opacity:0.5; }
+
+/* ══ STATS ══ */
+.stats-bar { background:linear-gradient(90deg,#1A0A03,#2C1006,#3B1F0E); padding:1.5rem 0; position:relative; overflow:hidden; }
+.stats-bar::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,transparent,rgba(245,197,24,0.04),transparent); animation:shimmer 3s ease infinite; pointer-events:none; }
+@keyframes shimmer { from{transform:translateX(-100%)} to{transform:translateX(100%)} }
+.stat-item { text-align:center; padding:0.5rem; transition:transform 0.2s; cursor:default; }
+.stat-item:hover { transform:scale(1.1); }
+.stat-num { font-family:'Baloo 2',sans-serif; font-size:2.2rem; font-weight:900; color:#F5C518; line-height:1; text-shadow:0 0 20px rgba(245,197,24,0.4); }
+.stat-label { font-size:0.72rem; color:rgba(253,246,236,0.5); letter-spacing:1px; text-transform:uppercase; margin-top:0.2rem; }
+
+/* ══ CHIPS ══ */
+.chips-row { display:flex; gap:10px; overflow-x:auto; scrollbar-width:none; padding-bottom:6px; }
+.chips-row::-webkit-scrollbar { display:none; }
+#search-info { font-size:0.82rem; color:var(--muted); min-height:20px; }
+
+@keyframes fadeUp    { from{opacity:0;transform:translateY(25px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeRight { from{opacity:0;transform:translateX(35px)} to{opacity:1;transform:translateX(0)} }
+
+/* ══ MOBILE ══ */
+@media (max-width:768px) {
+  .hero { min-height:auto; padding:2.5rem 0; }
+  .hero-images-grid { height:280px; gap:8px; margin-top:2rem; }
+  .hero-title-marathi { font-size:2.8rem; }
+}
+@media (max-width:480px) {
+  .hero-images-grid { height:220px; }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-glow-1"></div>
+  <div class="hero-glow-2"></div>
+
+  <div class="container hero-container">
+    <div class="row align-items-center">
+
+      <!-- LEFT: Text -->
+      <div class="col-lg-6">
+        <div class="hero-eyebrow">
+          🍵 आता उपलब्ध · Latur & Ahmedpur
+        </div>
+
+        <div class="hero-title-marathi">दादा कुंदा चहा</div>
+        <span class="hero-title-english">Fresh Chaha Anytime</span>
+
+        <p class="hero-tagline">
+          "एक घोट, नवा उत्साह" — Authentic taste of Maharashtra,<br>
+          handcrafted with love.
+        </p>
+
+        <div class="hero-search">
+          <i class="bi bi-search me-2" style="color:#ccc;"></i>
+          <input type="text" id="heroSearch" placeholder="Search Masala Chai, Cutting Chai…">
+          <button onclick="document.getElementById('menuSection').scrollIntoView({behavior:'smooth'});filterItems(document.getElementById('heroSearch').value);">
+            🔍 Search
+          </button>
+        </div>
+
+        <div class="d-flex gap-2 flex-wrap hero-btns">
+          <a href="{{ url_for('order') }}" class="btn-primary-dkc">🛒 Order Now →</a>
+          <a href="{{ url_for('branch') }}" class="btn-outline-dkc">📍 Find Branch</a>
+        </div>
+
+        <div class="mt-3 d-flex gap-4 flex-wrap hero-trust">
+          <span style="font-size:0.78rem;color:rgba(253,246,236,0.6);display:flex;align-items:center;gap:5px;">
+            <span style="color:#F5C518;">★★★★★</span> 4.8 Rating
+          </span>
+          <span style="font-size:0.78rem;color:rgba(253,246,236,0.6);">⚡ Fast Delivery</span>
+          <span style="font-size:0.78rem;color:rgba(253,246,236,0.6);">🏆 Best Tea Shop</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: 4 Image Grid -->
+      <div class="col-lg-6">
+        <div class="hero-images-grid">
+
+          <!-- Big card (spans 2 rows) - Pouring chai inverted -->
+          <div class="hero-img-card big invert-img">
+            <img src="{{ url_for('static', filename='images/pouring_chai.webp') }}"
+                 alt="Pouring Hot Chai"
+                 onerror="this.src='https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&q=80'">
+            <div class="img-live-badge"><span class="live-dot"></span> Live</div>
+            <div class="img-card-label">🫖 Special Pouring Chai</div>
+          </div>
+
+          <!-- Top right -->
+          <div class="hero-img-card">
+            <img src="{{ url_for('static', filename='images/kunda2.png') }}"
+                 alt="Masala Chai"
+                 onerror="this.src='https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?w=300&q=80'">
+            <div class="img-card-label"> kunda chaha</div>
+          </div>
+
+          <!-- Bottom right top -->
+          <div class="hero-img-card">
+            <img src="{{ url_for('static', filename='images/logo.jpg') }}"
+                 alt="Cutting Chai"
+                 onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&q=80'">
+            <div class="img-card-label">✂️ Cutting Chai ₹10</div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    🫖 special kunda Chaha <span class="msep">·</span>
+    ☕ Chaha <span class="msep">·</span>
+    🌿 lemon Tea <span class="msep">·</span>
+    🥛 masala Doodh <span class="msep">·</span>
+    ☕ coffee <span class="msep">·</span>
+    🧊 Cold coffee <span class="msep">·</span>
+    दादा कुंदा चहा <span class="msep">·</span>
+    एक घोट, नवा उत्साह <span class="msep">·</span>
+    🫖 Masala Chai <span class="msep">·</span>
+    ☕ thick cold coffee <span class="msep">·</span>
+    🌿 Tulsi Green Tea <span class="msep">·</span>
+    🥛 Kesar Doodh  <span class="msep">·</span>
+    🌶️ Kadak Masala chai <span class="msep">·</span>
+    दादा कुंदा चहा <span class="msep">·</span>
+    एक घोट, नवा उत्साह <span class="msep">·</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-3 stat-item reveal"><div class="stat-num">2+</div><div class="stat-label">वर्षे / Years</div></div>
+      <div class="col-3 stat-item reveal"><div class="stat-num">12+</div><div class="stat-label">चहा / Teas</div></div>
+      <div class="col-3 stat-item reveal"><div class="stat-num">2</div><div class="stat-label">शाखा / Branches</div></div>
+      <div class="col-3 stat-item reveal"><div class="stat-num">500+</div><div class="stat-label">Daily Cups</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MENU SECTION -->
+<section id="menuSection" style="padding:3.5rem 0 4.5rem; background:var(--cream);">
+  <div class="container">
+
+    <div class="reveal">
+      <span class="sec-label">आमचा मेनू · Our Menu</span>
+      <h2 class="sec-title">आमचा <span>चहा</span> मेनू</h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="chips-row mb-3 reveal">
+      <a href="#" class="cat-chip active" data-cat="all">🍵 All</a>
+      <a href="#" class="cat-chip" data-cat="special">⭐ Special kunda chaha</a>
+      <a href="#" class="cat-chip" data-cat="masala">🥛 Masala dudha</a>
+      <a href="#" class="cat-chip" data-cat="cutting">🍵 Cutting chaha</a>
+      <a href="#" class="cat-chip" data-cat="milk">🥛 cold thik coffee</a>
+      <a href="#" class="cat-chip" data-cat="herbal">🌿 Herbal</a>
+      <a href="#" class="cat-chip" data-cat="cold">🧊 juice</a>
+    </div>
+    <div class="mb-3" id="search-info"></div>
+
+    <div class="row g-3" id="teaGrid">
+
+      <div class="col-6 col-md-4 col-lg-3 tea-item reveal" data-name="special dada kunda chaha" data-cat="masala special">
+        <div class="dkc-card h-100">
+          <div class="tea-card-img-wrap"><img class="tea-card-img" src="{{ url_for('static',filename='images/tea1.jpg') }}" alt="Dada Special" onerror="this.src='https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?w=400&q=80'"></div>
+          <div class="tea-card-body">
+            <div class="tea-card-name"><span class="veg-dot"></span>special Dada kunda Chaha</div>
+            <div class="tea-card-desc">pure milk mava type kunda,simmered 30 mins. Our bestseller.</div>
+            <div class="d-flex align-items-center mb-2"><span class="tea-price">₹20</span><span class="tea-price-old">₹25</span><span class="discount-tag">20%</span><span class="rating-tag ms-auto">★ 4.9</span></div>
+            <button class="btn-add" onclick="addToCart(this,'special dada kunda chaha',20)"><span class="btn-text">+ Add</span></button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3 tea-item reveal" data-name="cutting chai" data-cat="cutting">
+        <div class="dkc-card h-100">
+          <div class="tea-card-img-wrap"><img class="tea-card-img" src="{{ url_for('static',filename='images/tea3.png') }}" alt="Cutting Chai" onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80'"></div>
+          <div class="tea-card-body">
+            <div class="tea-card-name"><span class="veg-dot"></span>Cutting Chaha</div>
+            <div class="tea-card-desc">Mumbai-style half-glass strong chai. Bold and aromatic.</div>
+            <div class="d-flex align-items-center mb-2"><span class="tea-price">₹10</span><span class="rating-tag ms-auto">★ 4.8</span></div>
+            <button class="btn-add" onclick="addToCart(this,'Cutting Chaha',10)"><span class="btn-text">+ Add</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3 tea-item reveal" data-name="adrak wali chai" data-cat="special">
+        <div class="dkc-card h-100">
+          <div class="tea-card-img-wrap"><img class="tea-card-img" src="{{ url_for('static',filename='images/chaha.jpg') }}" alt="Adrak" onerror="this.src='https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=400&q=80'"></div>
+          <div class="tea-card-body">
+            <div class="tea-card-name"><span class="veg-dot"></span>Adrak Wali Chai</div>
+            <div class="tea-card-desc">Fresh ginger infused milk tea. Monsoon favourite.</div>
+            <div class="d-flex align-items-center mb-2"><span class="tea-price">₹18</span><span class="tea-price-old">₹20</span><span class="rating-tag ms-auto">★ 4.7</span></div>
+            <button class="btn-add" onclick="addToCart(this,'Adrak Wali Chai',18)"><span class="btn-text">+ Add</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3 tea-item reveal" data-name="elaichi milk chai" data-cat="milk">
+        <div class="dkc-card h-100">
+          <div class="tea-card-img-wrap"><img class="tea-card-img" src="{{ url_for('static',filename='images/etea.jpg') }}" alt="Elaichi" onerror="this.src='https://images.unsplash.com/photo-1592415499556-74fcb9f18667?w=400&q=80'"></div>
+          <div class="tea-card-body">
+            <div class="tea-card-name"><span class="veg-dot"></span>Elaichi Milk Chai</div>
+            <div class="tea-card-desc">Creamy full-milk with fragrant cardamom.</div>
+            <div class="d-flex align-items-center mb-2"><span class="tea-price">₹22</span><span class="rating-tag ms-auto">★ 4.6</span></div>
+            <button class="btn-add" onclick="addToCart(this,'Elaichi Milk Chai',22)"><span class="btn-text">+ Add</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3 tea-item reveal" data-name="tulsi green tea" data-cat="herbal">
+        <div class="dkc-card h-100">
+          <div class="tea-card-img-wrap"><img class="tea-card-img" src="{{ url_for('static',filename='images/tea6.jpg') }}" alt="Tulsi" onerror="this.src='https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&q=80'"></div>
+          <div class="tea-card-body">
+            <div class="tea-card-name"><span class="veg-dot"></span>Tulsi Green Tea</div>
+            <div class="tea-card-desc">Immunity-boosting holy basil green tea.</div>
+            <div class="d-flex align-items-center mb-2"><span class="tea-price">₹25</span><span class="rating-tag ms-auto">★ 4.5</span></div>
+            <button class="btn-add" onclick="addToCart(this,'Tulsi Green Tea',25)"><span class="btn-text">+ Add</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3 tea-item reveal" data-name="cold lemon chai" data-cat="cold">
+        <div class="dkc-card h-100">
+          <div class="tea-card-img-wrap"><img class="tea-card-img" src="{{ url_for('static',filename='images/ltea.jpg') }}" alt="Cold Lemon" onerror="this.src='https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&q=80'"></div>
+          <div class="tea-card-body">
+            <div class="tea-card-name"><span class="veg-dot"></span>Cold Lemon Chai</div>
+            <div class="tea-card-desc">Chilled black tea with lemon and mint.</div>
+            <div class="d-flex align-items-center mb-2"><span class="tea-price">₹30</span><span class="discount-tag">NEW</span><span class="rating-tag ms-auto">★ 4.4</span></div>
+            <button class="btn-add" onclick="addToCart(this,'Cold Lemon Chai',30)"><span class="btn-text">+ Add</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3 tea-item reveal" data-name="kadak masala chai" data-cat="masala">
+        <div class="dkc-card h-100">
+          <div class="tea-card-img-wrap"><img class="tea-card-img" src="{{ url_for('static',filename='images/mtea.jpg') }}" alt="Kadak" onerror="this.src='https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?w=400&q=80'"></div>
+          <div class="tea-card-body">
+            <div class="tea-card-name"><span class="veg-dot"></span>Kadak Masala Chai</div>
+            <div class="tea-card-desc">Strong, spiced, extra-boiled. Bold and rich.</div>
+            <div class="d-flex align-items-center mb-2"><span class="tea-price">₹22</span><span class="rating-tag ms-auto">★ 4.8</span></div>
+            <button class="btn-add" onclick="addToCart(this,'Kadak Masala Chai',22)"><span class="btn-text">+ Add</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3 tea-item reveal" data-name="kesar doodh chai" data-cat="milk special">
+        <div class="dkc-card h-100">
+          <div class="tea-card-img-wrap"><img class="tea-card-img" src="{{ url_for('static',filename='images/tea5.jpg') }}" alt="Kesar" onerror="this.src='https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=400&q=80'"></div>
+          <div class="tea-card-body">
+            <div class="tea-card-name"><span class="veg-dot"></span>Kesar Doodh Chai</div>
+            <div class="tea-card-desc">Royal saffron-infused milk tea. Premium.</div>
+            <div class="d-flex align-items-center mb-2"><span class="tea-price">₹35</span><span class="tea-price-old">₹41</span><span class="discount-tag">15%</span><span class="rating-tag ms-auto">★ 4.9</span></div>
+            <button class="btn-add" onclick="addToCart(this,'Kesar Doodh Chai',35)"><span class="btn-text">+ Add</span></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div id="no-results" style="text-align:center;padding:2rem;color:var(--muted);display:none;">
+      <p style="font-size:2rem;">🔍</p><p>No tea found.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section style="background:linear-gradient(135deg,#5a2a19,#2C1006,#3B1F0E);padding:3.5rem 0;border-top:3px solid #E8730A;border-bottom:3px solid #E8730A;">
+  <div class="container">
+    <div class="text-center mb-4 reveal">
+      <span class="sec-label" style="background:#fcfbf41f;color:#F5C518;border-color:rgba(235, 233, 227, 0.3);">आमचे वचन</span>
+      <h2 class="sec-title" style="color:#f3f3ec;">दादा कुंदा <span style="color:#F5C518;">वचन</span></h2>
+    </div>
+    <div class="row g-3 text-center">
+      {% for icon,mar,desc in [('🌿','ताजे दररोज','Fresh daily-sourced tea leaves from Assam farms.'),('⚡','जलद डिलिव्हरी','Hot chai delivered in under 20 minutes.'),('💛','प्रेमाने बनवलेले','Family recipe made with love every cup.'),('🏆','सर्वोत्तम चहा','Best Tea Shop in Latur district.')] %}
+      <div class="col-6 col-md-3 reveal">
+        <div style="background:rgba(255,255,255,0.05);border-radius:16px;padding:1.5rem;border:1px solid rgba(245,197,24,0.12);transition:all 0.28s;cursor:default;"
+             onmouseover="this.style.background='rgba(232,115,10,0.12)';this.style.transform='translateY(-6px)';this.style.borderColor='rgba(232,115,10,0.4)'"
+             onmouseout="this.style.background='rgba(255,255,255,0.05)';this.style.transform='translateY(0)';this.style.borderColor='rgba(245,197,24,0.12)'">
+          <div style="font-size:2.2rem;margin-bottom:0.6rem;">{{ icon }}</div>
+          <div style="color:#F5C518;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:0.95rem;margin-bottom:0.4rem;">{{ mar }}</div>
+          <div style="color:rgba(253,246,236,0.5);font-size:0.78rem;line-height:1.5;">{{ desc }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const hi = document.getElementById('heroSearch');
+if (hi) {
+  hi.addEventListener('input', function() {
+    filterItems(this.value);
+    if (this.value.length === 1) {
+      document.getElementById('menuSection').scrollIntoView({ behavior:'smooth' });
+    }
+  });
+}
+</script>
+{% endblock %}
